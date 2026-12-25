@@ -113,8 +113,9 @@ export function criarServidor(op = {}) {
       if (!texto) throw new Aviso('nao_entendi');
       const e = lerEnv(arqEnv), c = config();
       if (!e.GROQ_API_KEY) { const falas = DEMO[c.idioma] || DEMO.pt; return { resposta: falas[demo++ % falas.length], demo: true }; }
-      const jeito = fs.readFileSync(path.join(pasta, 'personalidade.md'), 'utf8').slice(0, 6000);
-      const messages = [{ role: 'system', content: `Seu nome é ${c.nome}.\n${jeito}` }, ...historico, { role: 'user', content: texto }];
+      const doIdioma = path.join(pasta, `personalidade.${c.idioma}.md`);   // en e es têm o próprio arquivo; pt usa o padrão
+      const jeito = fs.readFileSync(fs.existsSync(doIdioma) ? doIdioma : path.join(pasta, 'personalidade.md'), 'utf8').slice(0, 6000);
+      const messages = [{ role: 'system', content: `${{ en: 'Your name is', es: 'Te llamas' }[c.idioma] || 'Seu nome é'} ${c.nome}.\n${jeito}` }, ...historico, { role: 'user', content: texto }];
       const r = await chamar(`${groq}/chat/completions`, { method: 'POST',
         headers: { Authorization: `Bearer ${e.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ model: e.JARVIS_CEREBRO || 'openai/gpt-oss-120b', messages, reasoning_effort: 'low', max_completion_tokens: 700 }) }, 'cerebro');

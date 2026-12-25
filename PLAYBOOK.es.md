@@ -94,7 +94,7 @@ La ventana solo le da acceso al micrófono al propio asistente y abre los enlace
 
 | Qué pasa | Qué revisar |
 |---|---|
-| "El puerto 4321 ya está en uso" | ya está abierto en otra ventana, o usa `PORTA=4322 npm start` |
+| "A porta 4321 já está em uso" (el puerto 4321 ya está en uso) | ya está abierto en otra ventana, o usa `PORTA=4322 npm start` |
 | El micrófono no se abre | el permiso del navegador para `127.0.0.1` |
 | Responde solo con frases ya preparadas | falta la clave de Groq en el botón Claves |
 | Habla con la voz de la computadora | falta la clave o el ID de la voz, o el modelo está bloqueado; la pantalla te dice cuál |

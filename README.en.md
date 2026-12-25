@@ -18,7 +18,7 @@ Full guide: **https://inematds.github.io/jarvis-start/guia/en/** · Builder in y
 Read the repository https://github.com/inematds/jarvis-start (the README and the app folder). Explain to me in plain language what the assistant does, what it doesn't do yet, and what I need to install. Don't install anything before I say yes.
 After I say yes:
 1. Download the kit into this folder, run the tests, and open the assistant in demo mode.
-2. Ask me the assistant's name, what it should call me, and how it should talk. Adjust app/jarvis.json and app/personalidade.md.
+2. Ask me the assistant's name, what it should call me, and how it should talk. Set "idioma" to "en" in app/jarvis.json and adjust the personality in app/personalidade.en.md.
 3. If I have an image for the face, use the image as the background and line up the center of the animation. Don't redraw the image in code.
 4. Guide me through creating the Groq key and the Fish Audio key, with an expiration date and a spending cap when the site allows it. I'll enter the keys on the assistant's screen, using the Keys button. Never ask me to paste a key into this conversation.
 5. Run a test with me: I speak, it answers out loud.
@@ -49,10 +49,10 @@ This kit is for creating your first voice assistant without writing code. To do 
 **And what comes with it:**
 
 - **[Request builder](https://inematds.github.io/jarvis-start/montador/?l=en)**: writes the three texts to paste into the AI, in Portuguese, English, or Spanish.
-- **[Way of speaking](app/personalidade.md)**: the text that defines the personality.
+- **[Way of speaking](app/personalidade.en.md)**: the text that defines the personality.
 - **[Next features](EVOLUCOES.en.md)**: nine ready-made requests, each with the care it needs.
 - **[Playbook](PLAYBOOK.en.md)**: the step-by-step for building everything from scratch.
-- **[12 tests](testes/)**: conversation, limit, keys, security, and the three languages.
+- **[13 tests](testes/)**: conversation, limit, keys, security, and the three languages.
 
 ---
 
@@ -64,7 +64,7 @@ Just Node 20+, with no dependencies. Tested on Linux with Node 24 (December 25, 
 git clone https://github.com/inematds/jarvis-start
 cd jarvis-start
 npm test
-npm start        # abre em http://127.0.0.1:4321
+npm start        # opens at http://127.0.0.1:4321
 ```
 
 Its own window (downloads Electron, about 100 MB or more; tested with version 45.8.2):

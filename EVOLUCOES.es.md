@@ -1,6 +1,6 @@
 # Próximas funciones de tu asistente
 
-Ninguna de estas funciones viene lista en el kit. Cada una es un pedido para pegar en Claude Code o en Codex, abierto en la carpeta del asistente, cuando la conversación por voz ya funcione bien. Haz una a la vez, pruébala y recién entonces sigue.
+Ninguna de estas funciones viene lista en el kit. Cada una es un pedido para pegar en Claude Code o en Codex, abierto en la carpeta del asistente, cuando la conversación por voz ya funcione bien. Haz una a la vez, pruébala y solo entonces sigue.
 
 Pega este comienzo antes de cualquier pedido:
 

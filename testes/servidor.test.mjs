@@ -90,3 +90,20 @@ test('arquivos: entrega a tela e não entrega o que é de dentro', async (t) => 
     assert.equal(s, 404, p);
   }
 });
+test('cada idioma usa o próprio jeito de falar', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jarvis-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const app = new URL('../app/', import.meta.url);
+  for (const f of ['personalidade.md', 'personalidade.en.md', 'personalidade.es.md']) fs.copyFileSync(new URL(f, app), path.join(dir, f));
+  gravarEnv(path.join(dir, '.env'), TUDO);
+  const cfg = JSON.parse(fs.readFileSync(new URL('jarvis.json', app), 'utf8'));
+  for (const [idioma, frase] of [['pt', /Seu nome é Jarvis[^]*português do Brasil/], ['en', /Your name is Jarvis[^]*in English/], ['es', /Te llamas Jarvis[^]*en español/]]) {
+    fs.writeFileSync(path.join(dir, 'jarvis.json'), JSON.stringify({ ...cfg, idioma }));
+    let visto;
+    const s = criarServidor({ pasta: dir, env: path.join(dir, '.env'), dados: path.join(dir, 'dados'), fetch: async (u, o) => { visto = JSON.parse(o.body); return new Response('{"choices":[{"message":{"content":"ok"}}]}'); } });
+    const casa = `http://127.0.0.1:${await ouvir(s)}`;
+    await fetch(casa + '/api/conversar', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: casa }, body: '{"texto":"oi"}' });
+    s.close(); s.closeAllConnections();
+    assert.match(visto.messages[0].content, frase);
+  }
+});

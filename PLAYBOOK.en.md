@@ -94,7 +94,7 @@ The window only allows the microphone for the assistant itself and opens outside
 
 | What happens | What to check |
 |---|---|
-| "Port 4321 is already in use" | it's already open in another window, or use `PORTA=4322 npm start` |
+| "A porta 4321 já está em uso" (port 4321 is already in use) | it's already open in another window, or use `PORTA=4322 npm start` |
 | The microphone won't open | the browser's permission for `127.0.0.1` |
 | It only answers with canned phrases | the Groq key is missing in the Keys button |
 | It speaks with the computer's voice | the key or the voice ID is missing, or the model is blocked; the screen tells you which |

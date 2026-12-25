@@ -49,7 +49,7 @@ const TEXTOS = {
     erros: {
       erro_interno: 'Algo salió mal. Inténtalo de nuevo.', desligado: 'El asistente está apagado. Ejecuta npm start.', so_neste_computador: 'Pedido rechazado: solo funciona en esta computadora.',
       nada_para_guardar: 'Completa al menos un campo.', chave_invalida: 'La clave tiene un espacio o un acento. Cópiala de nuevo.', sem_cerebro: 'Falta la clave del cerebro. Abre Claves.',
-      sem_voz: 'Falta la clave o el ID de la voz. Usé la voz de la computadora.', voz_paga_bloqueada: 'Este modelo de voz es pago y está bloqueado. Usé la voz de la computadora.',
+      sem_voz: 'Falta la clave o el ID de la voz. Usé la voz de la computadora.', voz_paga_bloqueada: 'Este modelo de voz es de pago y está bloqueado. Usé la voz de la computadora.',
       audio_curto: 'Fue muy corto. Haz clic, habla y haz clic otra vez.', nao_entendi: 'No entendí. ¿Puedes repetir?', sem_microfone: 'El micrófono está bloqueado. Permítelo en el navegador.',
       grande_demais: 'Fue demasiado largo.', cerebro_limite: 'El límite gratis del cerebro se acabó por ahora. Espera un poco o vuelve mañana.', cerebro_chave_recusada: 'Groq rechazó la clave. Revísala en Claves.',
       cerebro_sem_resposta: 'El cerebro no respondió. Revisa tu internet.', cerebro_erro: 'El cerebro devolvió un error. Inténtalo de nuevo.',

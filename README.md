@@ -49,10 +49,10 @@ Este kit serve para você criar o seu primeiro assistente de voz sem escrever c�
 **E o que vem junto:**
 
 - **[Montador do pedido](https://inematds.github.io/jarvis-start/montador/)**: escreve os três textos para colar na IA, em português, inglês ou espanhol.
-- **[Jeito de falar](app/personalidade.md)**: o texto que define a personalidade.
+- **[Jeito de falar](app/personalidade.md)**: o texto que define a personalidade. Há um também em inglês e em espanhol; o campo `idioma` escolhe qual vale.
 - **[Próximas funções](EVOLUCOES.md)**: nove pedidos prontos, cada um com o cuidado que precisa.
 - **[Playbook](PLAYBOOK.md)**: o passo a passo para montar tudo do zero.
-- **[12 testes](testes/)**: conversa, limite, chaves, segurança e os três idiomas.
+- **[13 testes](testes/)**: conversa, limite, chaves, segurança e os três idiomas.
 
 ---
 

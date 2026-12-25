@@ -36,7 +36,7 @@ Meu computador: ${d.sistema}. ${abrir}
 ## Voz, ouvidos e cérebro
 - Ouvidos: Groq, modelo whisper-large-v3-turbo.
 - Cérebro: Groq, modelo openai/gpt-oss-120b.
-- Voz: Fish Audio, modelo s3-pro-free, com o ID da voz que eu escolher. Confira a grafia: nome errado é cobrado como o modelo pago.
+- Voz: Fish Audio, modelo s3-pro-free, com o ID da voz que eu escolher. Confira a grafia: nome errado é cobrado como o modelo de pago.
 - Sem chave de voz, use a voz do computador.
 - Antes de escrever código, confira na documentação oficial se esses modelos ainda existem.
 
@@ -64,7 +64,7 @@ Nada de controlar o computador, ler e-mail, ligar para telefone ou mexer em arqu
       itens: { relogio: 'a clock and date in one corner', legenda: 'free space at the bottom for captions of what it says', painel: 'a small side panel for tasks', nada: '' },
       sis: { windows: 'Windows', mac: 'Mac', linux: 'Linux' }, idioma: 'English',
       imagem: (d) => `Create a 16:9 image of the screen of a futuristic voice assistant called "${d.nome}". Dark background, ${d.cor}, a glowing circular core in the center with thin rings around it, clean look with few elements.${d.tela ? ` Include: ${d.tela}.` : ''} Only the name "${d.nome}" written, no other text. Do not copy the screen, logo or character of any movie.`,
-      base: `Start from the ready-made base at ${REPO} (app/ folder). Read the README first. It already has an animated screen, voice chat, keys stored in .env and tests. Set "idioma" to "en" in app/jarvis.json and translate app/personalidade.md.`,
+      base: `Start from the ready-made base at ${REPO} (app/ folder). Read the README first. It already has an animated screen, voice chat, keys stored in .env and tests. Set "idioma" to "en" in app/jarvis.json and adjust the personality in app/personalidade.en.md.`,
       zero: 'Build it from scratch, with as few dependencies as possible. Listen on 127.0.0.1 only.',
       janela: 'Open it in its own window, with Electron.', navegador: 'Open it in the browser, with one simple command to start.',
       construir: (d, base, abrir) => `# Request: build my voice assistant "${d.nome}"
@@ -75,7 +75,7 @@ I cannot code. Work in steps, explain each one in plain language, and only move 
 ${base}
 My computer: ${d.sistema}. ${abrir}
 
-## Personality
+## Who it is
 - Name: ${d.nome}. ${d.dono ? `It calls me ${d.dono}.` : ''} It speaks ${d.idioma}.
 - Personality: ${d.jeito}.
 - Answers in up to 3 short sentences, because the answer is spoken.
@@ -117,7 +117,7 @@ No computer control, email, phone calls or file changes. Those come later, one f
       itens: { relogio: 'reloj y fecha en una esquina', legenda: 'espacio libre abajo para los subtítulos de lo que dice', painel: 'un panel lateral pequeño para tareas', nada: '' },
       sis: { windows: 'Windows', mac: 'Mac', linux: 'Linux' }, idioma: 'español',
       imagem: (d) => `Crea una imagen 16:9 de la pantalla de un asistente de voz futurista llamado "${d.nome}". Fondo oscuro, ${d.cor}, un núcleo circular luminoso en el centro con anillos finos alrededor, aspecto limpio y con pocos elementos.${d.tela ? ` Incluye: ${d.tela}.` : ''} Solo el nombre "${d.nome}" escrito, sin ningún otro texto. No copies la pantalla, el logotipo ni un personaje de ninguna película.`,
-      base: `Parte de la base lista en ${REPO} (carpeta app/). Lee antes el README. Ya tiene pantalla con animación, conversación por voz, claves guardadas en .env y pruebas. Pon "idioma" en "es" en app/jarvis.json y traduce app/personalidade.md.`,
+      base: `Parte de la base lista en ${REPO} (carpeta app/). Lee antes el README. Ya tiene pantalla con animación, conversación por voz, claves guardadas en .env y pruebas. Pon "idioma" en "es" en app/jarvis.json y ajusta la personalidad en app/personalidade.es.md.`,
       zero: 'Constrúyelo desde cero, con el mínimo de dependencias. Atiende solo en 127.0.0.1.',
       janela: 'Ábrelo en una ventana propia, con Electron.', navegador: 'Ábrelo en el navegador, con un comando simple para encenderlo.',
       construir: (d, base, abrir) => `# Pedido: construye mi asistente de voz "${d.nome}"
@@ -142,7 +142,7 @@ Mi computadora: ${d.sistema}. ${abrir}
 ## Voz, oídos y cerebro
 - Oídos: Groq, modelo whisper-large-v3-turbo.
 - Cerebro: Groq, modelo openai/gpt-oss-120b.
-- Voz: Fish Audio, modelo s3-pro-free, con el ID de la voz que yo elija. Revisa la escritura: un nombre equivocado se cobra como el modelo pago.
+- Voz: Fish Audio, modelo s3-pro-free, con el ID de la voz que yo elija. Revisa la escritura: un nombre equivocado se cobra como el modelo de pago.
 - Sin clave de voz, usa la voz de la computadora.
 - Antes de escribir código, confirma en la documentación oficial que esos modelos siguen existiendo.
 
@@ -151,7 +151,7 @@ Mi computadora: ${d.sistema}. ${abrir}
 - Nunca muestres las claves, ni las registres en un log, ni las envíes a GitHub.
 
 ## Límite gratis
-- El plan gratis de Groq permite 10 pedidos por minuto y 100 por día en cada uno de esos modelos. Llama solo cuando yo hable, nunca en segundo plano.
+- El plan gratis de Groq permite 10 solicitudes por minuto y 100 por día en cada uno de esos modelos. Llama solo cuando yo hable, nunca en segundo plano.
 - Muestra cuántas preguntas hice hoy y avísame con claridad cuando se acabe el límite.
 
 ## Fuera de esta primera versión
