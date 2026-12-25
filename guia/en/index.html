@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jarvis Start: build your own Jarvis without coding</title>
-<meta name="description" content="You pick the name, the face, and the voice. The AI writes the code. The kit comes with the prompt ready to use and an assistant that opens right on your computer.">
+<meta name="description" content="You pick the name, the face, and the voice. The AI writes the code. The kit comes with the prompt ready to use and an assistant that already runs on your computer.">
 <meta property="og:title" content="Build your own Jarvis without coding">
 <meta property="og:description" content="You pick the face and the voice, the AI writes the code. Free at inema.club.">
 <meta property="og:image" content="https://inematds.github.io/jarvis-start/guia/assets/banner-en.jpg">
@@ -298,7 +298,8 @@
 .js-cer div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--line);border-left:5px solid #facc15;border-radius:10px;margin:0 0 12px}
 .js-cer div:nth-child(2){margin-left:7%}.js-cer div:nth-child(3){margin-left:14%}.js-cer p{text-align:right;margin:6px 0 0}
 .js-ped{font-family:ui-monospace,monospace;font-size:.95rem}.js-ped p{margin:0;padding:8px 0;border-bottom:1px dashed var(--line)}.js-ped .ok{font-weight:700}
-#importantes figure.largo img{width:100%;max-width:760px;height:auto;border-radius:16px}
+#importantes figure.largo img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;border-radius:16px}
+@media(max-width:640px){.tabela-wrap{overflow:visible;background:none}.tabela-wrap::before{display:none}.tabela{min-width:0;display:block}.tabela thead,.tabela tr.cab{display:none}.tabela tbody{display:block}.tabela tr{display:block;padding:12px 14px;border-top:1px solid var(--line)}.tabela th,.tabela td{display:block;border:0;padding:3px 0;overflow-wrap:anywhere}.tabela tbody th{font-size:1.08rem;white-space:normal}.tabela td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
 </style>
 </head>
 <body>
@@ -310,7 +311,7 @@
     <span class="sep" aria-hidden="true">-</span>
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
-  <nav class="menu" aria-label="Sections"><a href="#jeitos">4 parts</a><a href="#evoluir">Next steps</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
+  <nav class="menu" aria-label="Sections"><a href="#jeitos">4 parts</a><a href="#evoluir">Upcoming features</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">What was tested</a></nav>
   <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
 </div></div>
 
@@ -320,21 +321,21 @@
 <span class="marcao"><span class="nm">Jarvis Start</span> <span class="esp">Your first voice assistant, no coding needed</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">You pick the face.</span> <span class="l">The AI writes the code.</span> <span class="l">It answers out loud.</span></span>
 </h1>
-<p class="lead">You've seen someone talk to a Jarvis and figured it was a programmer thing. Not anymore. This kit writes the prompt you paste into Claude Code or Codex, and it comes with a ready-made assistant to use as your starting point. You choose its name, face, voice, and personality.</p>
+<p class="lead">You've seen someone talk to a Jarvis and figured it was only for programmers. Not anymore. You paste a ready-made prompt into an AI that writes code, like Codex, which comes with ChatGPT, or Claude Code, which comes with a paid Claude plan. It builds the assistant on your computer, with the name, face, voice, and personality you want.</p>
 </div>
 <figure class="f2"><img alt="Jarvis Start banner: your first voice assistant" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
 <div class="h-bot">
 <div class="cta">
 <a class="btn" href="#comecar">Copy the prompt and get started</a>
-<a class="btn ghost" href="https://inematds.github.io/jarvis-start/montador/?l=en/">Build my Jarvis</a>
+<a class="btn ghost" href="https://inematds.github.io/jarvis-start/montador/?l=en/">Pick the face and personality first</a>
 </div>
 <ul class="fatos">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free. The builder runs in your browser, with nothing to install.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The kit is free, and Codex even comes with the free ChatGPT.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The assistant opens in demo mode before you create any account.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Your keys stay only on your computer, never in the chat with the AI.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tested on Linux, with simulated responses. Not yet on Windows or Mac.</span></li>
 </ul>
 </div>
-<figure class="f1"><img alt="Laptop, microphone and a circle of blue light on a desk" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+<figure class="f1"><img alt="A laptop, a microphone, and a circle of blue light on a desk" height="733" src="../assets/hero.jpg" width="1100"/></figure>
 </div></header>
 
 <main>
@@ -352,6 +353,8 @@
 <p class="sub">It's a long password that lets a program use a service on your behalf. Your assistant uses two: one for the brain and one for the voice. Anyone who has your key can use up your quota, so keep it as safe as your bank password.</p>
 <p class="analogia"><b>Like in everyday life:</b> building the assistant is like opening a store. The image is the storefront, the voice is the person who greets customers, the brain is the one who knows the answers, and the key is the key to the front door. You don't hand that key to the contractor.</p>
 </div></div></section>
+
+
 
 <section id="quem"><div class="wrap">
 <p class="kicker">Who it is for</p>
@@ -372,52 +375,54 @@
 </div>
 </div></section>
 
+
+
 <section id="passos"><div class="wrap">
-<figure class="largo topo-sec"><img alt="The kit's stages: face, voice, brain, prompt, build, and conversation" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<figure class="largo topo-sec"><img alt="Your Jarvis, from idea to conversation: face, voice, brain, prompt, build, and conversation" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
 <hr class="risco"/>
 <p class="kicker">How it works</p>
 <h2>From idea to first conversation, in 4 steps</h2>
-<p class="sub">You decide and test. The AI builds.</p>
+<p class="sub">In a hurry? Go straight to the <a href="#comecar">ready-made prompt</a>: the AI opens the demo, asks for the name and the style, and you swap the face later. The 4 steps below are for anyone who wants to choose everything first. Both paths lead to the same assistant.</p>
 <div class="passos">
 <article class="passo">
 <header><span class="n">1</span><h3>You fill out the form</h3></header>
-<div class="quem"><span class="tag">You</span><p>In the builder, you pick a name, a way of speaking, a screen color, and your type of computer.</p></div>
+<div class="quem"><span class="tag">You</span><p>In the <a href="https://inematds.github.io/jarvis-start/montador/?l=en/">builder</a>, you pick the name, the speaking style, the screen color, and your type of computer.</p></div>
 <div class="quem"><span class="tag prog">The program</span><p>It writes three texts: the face prompt, the build prompt, and the opening message.</p></div>
-<p class="porque"><span>Why</span> A vague prompt gives you a generic assistant. The form asks the questions you would forget.</p>
+<p class="porque"><span>Why</span> A vague prompt gets you a generic assistant. The form asks the questions you would forget.</p>
 </article>
 <article class="passo">
 <header><span class="n">2</span><h3>You create the face</h3></header>
 <div class="quem"><span class="tag">You</span><p>You paste the first text into ChatGPT, or another AI that makes images, tweak it until you like it, and download it.</p></div>
-<p class="porque"><span>Why</span> With the image ready, the AI only has to bring it to life. It doesn't have to guess your taste.</p>
+<p class="porque"><span>Why</span> With the image ready, the AI only has to bring it to life, without guessing your taste.</p>
 </article>
 <article class="passo">
-<header><span class="n">3</span><h3>The AI builds</h3></header>
-<div class="quem"><span class="tag">You</span><p>You open Claude Code or Codex, attach the image and the prompt, paste the opening message, and say yes to the plan.</p></div>
-<div class="quem"><span class="tag ia">The AI</span><p>It starts from the ready-made base, adds your image and the style you chose, and runs the tests.</p></div>
-<p class="porque"><span>Why</span> Starting from something that already opens saves you hours of fixing the beginning. From scratch, set aside 30 to 60 minutes or more.</p>
+<header><span class="n">3</span><h3>The AI builds it</h3></header>
+<div class="quem"><span class="tag">You</span><p>You open Codex or Claude Code (<a href="#comecar">see how to install</a>), attach the image and the prompt, paste the opening message, and say yes to the plan.</p></div>
+<div class="quem"><span class="tag ia">The AI</span><p>It starts from the ready-made base, adds your image and the style you chose, and runs the kit's checks.</p></div>
+<p class="porque"><span>Why</span> Starting from something that already opens saves you hours of fixing the basics. From scratch, set aside 30 to 60 minutes or more.</p>
 </article>
 <article class="passo">
 <header><span class="n">4</span><h3>You add the keys and talk</h3></header>
-<div class="quem"><span class="tag">You</span><p>On the assistant's screen, you click "Chaves", paste the brain key and the voice key, and click the circle to talk.</p></div>
-<p class="porque"><span>Why</span> The key goes straight to your computer. It never passes through the conversation with the AI.</p>
+<div class="quem"><span class="tag">You</span><p>On the assistant's screen, you click "Chaves" and fill in three fields: the brain key, the voice key, and the ID, which is the code for the voice you chose. Then you click the circle and talk.</p></div>
+<p class="porque"><span>Why</span> The key goes straight to your computer, without passing through the conversation with the AI.</p>
 </article>
 </div>
 </div></section>
 
 <section id="jeitos"><div class="wrap">
-<p class="kicker">The 4 parts</p>
+<p class="kicker">The 4 pieces</p>
 <h2>Face, voice, brain, and the prompt that ties it all together</h2>
-<p class="sub">Every voice assistant has the first three. The fourth is what gets the AI to build it your way.</p>
+<p class="sub">Every voice assistant has the first three. The fourth is what makes the AI build it your way.</p>
 <div class="jeitos-l">
 <article class="jeito-l">
 <div class="scan" data-cena="5"><div class="ctl"><span>The image comes to life</span><button data-btn="" type="button">Pause</button></div>
 <div class="js-rosto"><div class="moldura"><i class="nuc"></i><i class="an a1" data-at="2"></i><i class="an a2" data-at="3"></i><b data-at="5">Hi! Go ahead.</b></div><p><span data-at="1">image</span> + <span data-at="2">animation</span> + <span data-at="4">click</span> + <span data-at="5">caption</span></p></div></div>
 <div class="jl-txt">
-<p class="num">Part 1</p>
+<p class="num">Piece 1</p>
 <h3>The face</h3>
 <p class="bom">It's just one image. The animation goes on top of it.</p>
-<p>Look for ideas by searching “Jarvis interface” in an image search, or ask ChatGPT to make yours. The free version works fine. The less there is on the screen, the better. If the AI rejects the prompt because it names a movie, take out the movie's name and describe the scene. Our text is already written that way.</p>
-<p class="analogia">Tell the AI to use the image, not to redraw it. Without that note, it tends to rebuild the screen in code and lose the look you approved.</p>
+<p>Look for ideas by searching “Jarvis interface” in an image search, or ask ChatGPT to make yours. The free version works fine. The less on the screen, the better. If the AI refuses the prompt because it names a movie, take out the movie's name and describe the scene. Our text is already written that way.</p>
+<p class="analogia">Tell the AI to use the image, not redraw it. Without that warning, it tends to rebuild the screen in code and lose the look you approved.</p>
 <ul class="chips"><li>one 16:9 image</li><li>few elements</li><li>no copying a movie</li></ul>
 </div>
 </article>
@@ -425,46 +430,46 @@
 <div class="scan" data-cena="4"><div class="ctl"><span>From text to sound</span><button data-btn="" type="button">Pause</button></div>
 <div class="js-voz"><p data-at="1">“Good morning, Ana.”</p><div class="ondas" data-at="2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="sel" data-at="3">voice chosen: <b>ID copied ✓</b></p><p class="sel" data-at="4">no voice key: <b>it uses the computer's voice</b></p></div></div>
 <div class="jl-txt">
-<p class="num">Part 2</p>
+<p class="num">Piece 2</p>
 <h3>The voice</h3>
-<p class="bom">You listen to the options and copy the number of the one you like.</p>
-<p>Fish Audio has a voice library. You search, listen, open the three dots, and copy the ID, which is that voice's number. Then you create the key in the API section. Without it, the assistant speaks with the voice that already comes with your computer.</p>
+<p class="bom">You listen to the options and copy the code of the voice you like.</p>
+<p>Fish Audio has a library of voices. You search, listen, open the three dots, and copy the ID, which is the code for that voice. Then you create the key in the part of the site called API. Without it, the assistant speaks with the voice that already comes with your computer.</p>
 <p class="analogia">Pick a library voice that is cleared for use, or use your own. Imitating an actor's voice can get you in trouble, especially if you post videos.</p>
 <ul class="chips"><li>voice ID</li><li>voice key</li><li>free model for testing</li></ul>
 </div>
 </article>
 <article class="jeito-l">
-<div class="scan" data-cena="4"><div class="ctl"><span>One question, from the inside</span><button data-btn="" type="button">Pause</button></div>
-<div class="js-cer"><div data-at="1"><b>1. Ears</b><span>sound becomes text</span></div><div data-at="2"><b>2. Brain</b><span>text becomes an answer</span></div><div data-at="3"><b>3. Voice</b><span>the answer becomes sound</span></div><p data-at="4">Conversations today: <b>1</b> of 100</p></div></div>
+<div class="scan" data-cena="4"><div class="ctl"><span>Inside one question</span><button data-btn="" type="button">Pause</button></div>
+<div class="js-cer"><div data-at="1"><b>1. Ears</b><span>sound becomes text</span></div><div data-at="2"><b>2. Brain</b><span>text becomes an answer</span></div><div data-at="3"><b>3. Voice</b><span>the answer becomes sound</span></div><p data-at="4">Requests today: <b>1</b> of 100</p></div></div>
 <div class="jl-txt">
-<p class="num">Part 3</p>
+<p class="num">Piece 3</p>
 <h3>The brain and the ears</h3>
-<p class="bom">One key does both jobs: listening and thinking.</p>
-<p>Groq, with a Q at the end, is a service that answers fast and has a free plan. You create an account, go to API Keys, create a key, and copy it right away, because it won't be shown again. If you already pay for the OpenAI API, you can ask the AI to swap the brain.</p>
+<p class="bom">A single key does both jobs: listening and thinking.</p>
+<p>Groq, with a Q at the end, is a service that answers fast and has a free plan. You create an account, go to API Keys, create a key, and copy it right away, because it won't be shown again. If you already use another service, like OpenAI's, you can ask the AI to swap the brain.</p>
 <p class="analogia">Give the key an expiration date and delete the ones you no longer use. If one leaks, you turn off just that one.</p>
-<ul class="chips"><li>one key</li><li>10 requests per minute</li><li>100 per day on the free plan</li></ul>
+<ul class="chips"><li>one key</li><li>10 requests per minute</li><li>100 a day on the free plan</li></ul>
 </div>
 </article>
 <article class="jeito-l">
 <div class="scan" data-cena="6"><div class="ctl"><span>The prompt writes itself</span><button data-btn="" type="button">Pause</button></div>
 <div class="js-ped"><p data-at="1"># Build my assistant</p><p data-at="2">Name: Jarvis. Call me Ana.</p><p data-at="3">The attached image IS the interface.</p><p data-at="4">I won't paste any keys here.</p><p data-at="5">No controlling the computer yet.</p><p data-at="6" class="ok">Done when: I talk and it answers.</p></div></div>
 <div class="jl-txt">
-<p class="num">Part 4</p>
+<p class="num">Piece 4</p>
 <h3>The build prompt</h3>
-<p class="bom">It's the blueprint for the job. Written well, it saves you from redoing things.</p>
-<p>It says who the assistant is, how the screen works, where the keys go, what is left out, and when the job is done. You can ask for its own window, made with Electron (the program that turns a web page into an app), or for a browser tab.</p>
+<p class="bom">It's the blueprint for the job. Write it well and you won't have to redo things.</p>
+<p>It says who the assistant is, how the screen works, where the keys go, what stays out, and when the job is done. You can ask for its own window, made with Electron (the program that turns a page into an app), or for a browser tab.</p>
 <p class="analogia">Read it before you send it. If something isn't what you want, it's much easier to change one line now than to change the program later.</p>
-<ul class="chips"><li>personality</li><li>what is left for later</li><li>when it's done</li></ul>
+<ul class="chips"><li>personality</li><li>what waits until later</li><li>when it's done</li></ul>
 </div>
 </article>
 </div>
 <div class="tabela-wrap">
 <table class="tabela">
-<thead><tr><th></th><th>Face</th><th>Voice</th><th>Brain</th><th>Prompt</th></tr></thead>
+<thead><tr class="cab"><th></th><th>Face</th><th>Voice</th><th>Brain</th><th>Prompt</th></tr></thead>
 <tbody>
-<tr><th>Where you get it</th><td>ChatGPT or another image AI</td><td>Fish Audio</td><td>Groq</td><td>this kit's builder</td></tr>
-<tr><th>What you take with you</th><td>an image file</td><td>a key and the voice ID</td><td>a key</td><td>a text file</td></tr>
-<tr><th>Without it</th><td>it uses the screen that comes with the kit</td><td>it uses the computer's voice</td><td>it stays in demo mode</td><td>the AI guesses what you want</td></tr>
+<tr><th>Where you get it</th><td data-l="Face">ChatGPT or another image AI</td><td data-l="Voice">Fish Audio</td><td data-l="Brain">Groq</td><td data-l="Prompt">this kit's builder</td></tr>
+<tr><th>What you take with you</th><td data-l="Face">an image file</td><td data-l="Voice">a key and the voice ID</td><td data-l="Brain">a key</td><td data-l="Prompt">a text file</td></tr>
+<tr><th>Without it</th><td data-l="Face">it uses the screen that comes with the kit</td><td data-l="Voice">it uses the computer's voice</td><td data-l="Brain">it runs in demo mode</td><td data-l="Prompt">the AI guesses what you want</td></tr>
 </tbody>
 </table>
 </div>
@@ -473,92 +478,92 @@
 <section id="evoluir"><div class="wrap">
 <p class="kicker">After the first one</p>
 <h2>What you can add, one feature at a time</h2>
-<p class="sub">Maps on the screen, hand control, calls to your phone: these look great in videos, but they come later. <strong>None of these features comes ready in the kit.</strong> It includes the prompt for each one, for you to paste once the basics are solid.</p>
+<p class="sub">Maps on the screen, hand control, calls to your phone: these look great in videos, but they come later. <strong>None of these features comes ready in the kit.</strong> It includes the prompt for each one, so you can paste it in once the basics are solid.</p>
 <div class="tabela-wrap">
 <table class="tabela">
-<thead><tr><th>Feature</th><th>What it starts doing</th><th>What it needs from you</th><th>The safeguard</th></tr></thead>
+<thead><tr class="cab"><th>Feature</th><th>What it starts doing</th><th>What it needs from you</th><th>The safeguard</th></tr></thead>
 <tbody>
-<tr><th>Memory</th><td>remembers what you told it on other days</td><td>just your yes</td><td>you can see and delete what it saved</td></tr>
-<tr><th>Maps</th><td>“show me the map of Tokyo” opens a window on the screen</td><td>internet</td><td>none of your data is involved</td></tr>
-<tr><th>Hand control</th><td>moves and closes windows with gestures on camera</td><td>a camera and good lighting</td><td>the image never leaves your computer</td></tr>
-<tr><th>Opening programs</th><td>“open the browser” works</td><td>a list of allowed programs</td><td>never allow just any command</td></tr>
-<tr><th>Creating files</th><td>saves texts and documents</td><td>a folder just for it</td><td>never delete anything or leave the folder</td></tr>
-<tr><th>Gmail, calendar, and Notion</th><td>reads your appointments and sums up messages</td><td>connecting each account</td><td>start with read-only; sending needs your yes</td></tr>
-<tr><th>Social media numbers</th><td>counts followers and reach on your Instagram, for example</td><td>a connected professional account</td><td>read-only</td></tr>
-<tr><th>Calling your phone</th><td>lets you know about something important by phone</td><td>a phone service, which is paid</td><td>calls only your number, with a daily limit</td></tr>
-<tr><th>Improving itself</th><td>you ask for a feature and it prepares the change</td><td>Claude Code or Codex behind the scenes</td><td>installs only after you approve</td></tr>
+<tr><th>Memory</th><td data-l="What it starts doing">remembers what you told it on other days</td><td data-l="What it needs from you">just your OK</td><td data-l="The safeguard">you can see and delete what it saved</td></tr>
+<tr><th>Maps</th><td data-l="What it starts doing">“show me a map of Tokyo” opens a window on the screen</td><td data-l="What it needs from you">internet</td><td data-l="The safeguard">none of your data is involved</td></tr>
+<tr><th>Hand control</th><td data-l="What it starts doing">moves and closes windows with gestures on camera</td><td data-l="What it needs from you">a camera and good lighting</td><td data-l="The safeguard">the image never leaves your computer</td></tr>
+<tr><th>Opening programs</th><td data-l="What it starts doing">“open the browser” works</td><td data-l="What it needs from you">a list of allowed programs</td><td data-l="The safeguard">never allow just any command</td></tr>
+<tr><th>Creating files</th><td data-l="What it starts doing">saves texts and documents</td><td data-l="What it needs from you">a folder just for it</td><td data-l="The safeguard">never delete anything or leave the folder</td></tr>
+<tr><th>Gmail, calendar, and Notion</th><td data-l="What it starts doing">reads your appointments and summarizes messages</td><td data-l="What it needs from you">connecting each account</td><td data-l="The safeguard">start with read-only; sending needs your OK</td></tr>
+<tr><th>Social media numbers</th><td data-l="What it starts doing">reports followers and reach for your Instagram, for example</td><td data-l="What it needs from you">a connected business account</td><td data-l="The safeguard">read-only</td></tr>
+<tr><th>Calling your phone</th><td data-l="What it starts doing">lets you know about something important by phone</td><td data-l="What it needs from you">a phone service, which is paid</td><td data-l="The safeguard">calls only your number, with a daily limit</td></tr>
+<tr><th>Improving itself</th><td data-l="What it starts doing">you ask for a feature and it prepares the change</td><td data-l="What it needs from you">Claude Code or Codex behind the scenes</td><td data-l="The safeguard">installs only after you approve</td></tr>
 </tbody>
 </table>
 </div>
-<p class="analogia"><b>Like in everyday life:</b> nobody hands the keys to the safe to someone who started yesterday. First it talks well. Then it reads. Only at the end does it act, and it always asks first.</p>
+<p class="analogia"><b>Like in everyday life:</b> nobody hands the keys to the safe to someone who started yesterday. First it talks well. Then it reads. Only at the end does it act, and it always asks first. Automating your business is the sum of all that: reading, preparing, and acting with your OK.</p>
 <h3 style="margin-top:34px">Already past this stage? Other free paths from INEMA</h3>
 <div class="tabela-wrap">
 <table class="tabela">
-<thead><tr><th>You want</th><th>Project</th><th>You need</th></tr></thead>
+<thead><tr class="cab"><th>You want</th><th>Project</th><th>You need</th></tr></thead>
 <tbody>
-<tr><td>everything on your computer, with no online service</td><td><a href="https://inematds.github.io/jarvis-local/guia/en/">jarvis-local</a></td><td>a powerful graphics card or a Mac with an Apple chip</td></tr>
-<tr><td>an assistant that clicks through programs for you</td><td><a href="https://inematds.github.io/hover/guia/en/">hover</a></td><td>to install the program and approve each action</td></tr>
-<tr><td>to use the brain of the subscription you already pay for</td><td><a href="https://inematds.github.io/jarvis-na-pratica/guia/en/">jarvis-na-pratica</a></td><td>a Linux computer or server</td></tr>
+<tr><td data-l="You want">everything on your computer, with no online service</td><td data-l="Project"><a href="https://inematds.github.io/jarvis-local/guia/en/">jarvis-local</a></td><td data-l="You need">a powerful graphics card or a Mac with Apple silicon</td></tr>
+<tr><td data-l="You want">an assistant that clicks through programs for you</td><td data-l="Project"><a href="https://inematds.github.io/hover/guia/en/">hover</a></td><td data-l="You need">installing the program and approving each action</td></tr>
+<tr><td data-l="You want">to use the brain of the subscription you already pay for</td><td data-l="Project"><a href="https://inematds.github.io/jarvis-na-pratica/guia/en/">jarvis-na-pratica</a></td><td data-l="You need">a Linux computer or server</td></tr>
 </tbody>
 </table>
 </div>
 </div></section>
 
 <section id="importantes"><div class="wrap">
-<p class="kicker">Key questions</p>
+<p class="kicker">Important questions</p>
 <h2>Two questions before you start</h2>
 <div class="questao">
 <h3 class="q-tit">1. Does the free plan last all day?</h3>
-<figure class="largo"><img alt="An hourglass with blue light almost run out" height="507" loading="lazy" src="../assets/questao-limite.jpg" width="760"/></figure>
-<p class="sub">It lasts about 100 conversations. That is the daily limit Groq publishes for the free plan on each model, with 10 prompts per minute. For learning and everyday use, that is usually more than enough. For leaving it on to answer everything, it is not.</p>
+<figure class="largo"><img alt="An hourglass with blue light, almost run out" height="562" loading="lazy" src="../assets/questao-limite.jpg" width="1312"/></figure>
+<p class="sub">It lasts for about 100 things you say, each with a reply. Each one uses one request to listen and one to think. Groq's free plan gives you 100 of each per day, with 10 per minute. For learning and everyday use, that's usually more than enough. For leaving it on to answer everything, it isn't.</p>
 <div class="duas">
-<div class="bloco"><h3>What wastes it</h3><p>An assistant that listens all the time or looks things up on its own uses up the limit without you noticing. That is why the base only calls the service when you click and speak.</p></div>
-<div class="bloco"><h3>When it runs out</h3><p>It tells you on screen, in Portuguese, and shows how many conversations you have used. Creating another key in the same account does not raise the limit: it applies to the whole account.</p></div>
+<div class="bloco"><h3>What wastes your limit</h3><p>An assistant that listens all the time or looks things up on its own eats through your limit without you noticing. That's why the basic version only calls the service when you click and speak.</p></div>
+<div class="bloco"><h3>When it runs out</h3><p>It tells you on screen, in Portuguese, and shows how many times you've spoken so far. Creating another key on the same account doesn't raise the limit: it applies to the whole account.</p></div>
 </div>
-<p class="analogia"><b>Like in everyday life:</b> it is like a phone plan with a set number of minutes. If you call only when you need to, it lasts the whole day. If you leave the line open, it is gone by morning.</p>
+<p class="analogia"><b>Like in everyday life:</b> it's like a phone plan with a set number of minutes. If you call only when you need to, it lasts all day. If you leave the line open, it's gone by morning.</p>
 </div>
 <div class="questao">
-<h3 class="q-tit">2. Where do I keep the keys?</h3>
-<figure class="largo"><img alt="A metal key stored in an open steel box" height="507" loading="lazy" src="../assets/questao-chave.jpg" width="760"/></figure>
-<p class="sub">On the assistant's screen, which saves them in a file on your computer. Not in a notes app in the cloud, and not in a chat with the AI.</p>
+<h3 class="q-tit">2. Where do I keep my keys?</h3>
+<figure class="largo"><img alt="A metal key stored in an open steel box" height="562" loading="lazy" src="../assets/questao-chave.jpg" width="1312"/></figure>
+<p class="sub">On the assistant's screen, which saves them to a file on your computer. Not in a notes app in the cloud, and not in a chat with the AI.</p>
 <div class="duas">
 <div class="bloco"><h3>What the kit already does</h3>
 <ul class="lista sim">
-<li><div><strong>Keeps them only on your computer</strong><span>in a file that does not go to GitHub.</span></div></li>
+<li><div><strong>Keeps them only on your computer</strong><span>in a file that isn't published with the project.</span></div></li>
 <li><div><strong>Never shows them again</strong><span>not on screen, and not in the program's log.</span></div></li>
 <li><div><strong>Removes them from the prompt</strong><span>if you paste a key into the prompt builder by mistake, it strips out the most common formats and lets you know.</span></div></li>
 </ul></div>
-<div class="bloco"><h3>What is up to you</h3>
+<div class="bloco"><h3>What's up to you</h3>
 <ul class="lista">
 <li><div><strong>Set an expiration date</strong><span>a key with no end date keeps working even after you forget about it.</span></div></li>
 <li><div><strong>Set a spending cap</strong><span>Fish Audio lets you limit how much each key can spend.</span></div></li>
 <li><div><strong>Delete a leaked key</strong><span>did it show up in a screenshot or video? Delete it on the site and create a new one.</span></div></li>
 </ul></div>
 </div>
-<p class="analogia"><b>Like in everyday life:</b> you do not leave your house key taped to the door, or in the photo you send to the group chat.</p>
+<p class="analogia"><b>Like in everyday life:</b> you don't leave your house key taped to the door, or in the photo you send to the group chat.</p>
 </div>
 </div></section>
 
 <section id="custos"><div class="wrap">
 <p class="kicker">How much it costs</p>
 <h2>The kit is free. You can start without paying anything</h2>
-<p class="sub">The builder, the base, and the demo cost nothing. For real conversations, Groq has a free plan with a daily limit, and Fish Audio has a free voice model for testing and development. For building, Codex comes with every ChatGPT plan, even the free one, with less usage. Claude Code comes with the Pro plan, at US$20 a month. Prices and limits checked on the official sites on December 25, 2026.</p>
+<p class="sub">The assembler, the base, and the demo cost nothing. For real conversations, Groq has a free plan with a daily limit, and Fish Audio has a free voice model for testing and development. For building, Codex comes with every ChatGPT plan, even the free one, with less usage. Claude Code comes with the Pro plan, at US$20 a month. Prices and limits checked on the official sites on December 25, 2026.</p>
 <div class="tres-c">
-<div class="bloco"><h3>🧠 AI by subscription</h3><p class="mut">Claude Code or Codex builds the assistant. They use your quota, the usage limit that already comes with your plan. Lovable can also create apps, but this kit was written for the first two.</p></div>
-<div class="bloco"><h3>⚙️ Program on your computer</h3><p class="mut">Builder, screen, animation, captions, key storage, and your computer's voice. They cost nothing.</p></div>
-<div class="bloco"><h3>🔌 Service API</h3><p class="mut">Groq to listen and think, Fish Audio to speak. Free up to the limit. The kit blocks the paid voice until you turn it on.</p></div>
+<div class="bloco"><h3>🧠 AI by subscription</h3><p class="mut">Claude Code or Codex builds the assistant. They use your quota, the usage limit already included in your plan. Lovable can also create apps, but this kit was written for the first two.</p></div>
+<div class="bloco"><h3>⚙️ Program on your computer</h3><p class="mut">Assembler, screen, animation, captions, key storage, and your computer's voice. They cost nothing.</p></div>
+<div class="bloco"><h3>🔌 Service API</h3><p class="mut">Sites the assistant calls over the internet: Groq to listen and think, Fish Audio to speak. Free up to the limit. The kit blocks the paid voice until you unlock it.</p></div>
 </div>
 <table class="tabela">
-<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
-<tr><td>Writing the prompts</td><td>⚙️ Builder</td><td>nothing</td><td>no model used</td></tr>
-<tr><td>Creating the face</td><td>🧠 Your image AI</td><td>your plan's usage, even the free one</td><td>in your own AI</td></tr>
-<tr><td>Building and testing</td><td>🧠 Claude Code or Codex</td><td>your plan's quota</td><td>in your own AI</td></tr>
-<tr><td>Listening to you</td><td>🔌 Groq</td><td>free daily limit</td><td><code>JARVIS_OUVIDO</code></td></tr>
-<tr><td>Thinking of the answer</td><td>🔌 Groq</td><td>free daily limit</td><td><code>JARVIS_CEREBRO</code></td></tr>
-<tr><td>Speaking</td><td>🔌 Fish Audio</td><td>nothing on the free model</td><td><code>FISH_MODELO</code></td></tr>
-<tr><td>Speaking without a key</td><td>⚙️ Your computer</td><td>nothing</td><td>no model used</td></tr>
+<tr class="cab"><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td data-l="Step">Write the prompts</td><td data-l="Who does it">⚙️ Assembler</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Create the face</td><td data-l="Who does it">🧠 Your image AI</td><td data-l="What it uses">usage from your plan, even the free one</td><td data-l="Where to change the model">in your own AI</td></tr>
+<tr><td data-l="Step">Build and test</td><td data-l="Who does it">🧠 Claude Code or Codex</td><td data-l="What it uses">quota from your plan</td><td data-l="Where to change the model">in your own AI</td></tr>
+<tr><td data-l="Step">Listen to you</td><td data-l="Who does it">🔌 Groq</td><td data-l="What it uses">free daily limit</td><td data-l="Where to change the model"><code>JARVIS_OUVIDO</code></td></tr>
+<tr><td data-l="Step">Think of the answer</td><td data-l="Who does it">🔌 Groq</td><td data-l="What it uses">free daily limit</td><td data-l="Where to change the model"><code>JARVIS_CEREBRO</code></td></tr>
+<tr><td data-l="Step">Speak</td><td data-l="Who does it">🔌 Fish Audio</td><td data-l="What it uses">nothing on the free model</td><td data-l="Where to change the model"><code>FISH_MODELO</code></td></tr>
+<tr><td data-l="Step">Speak without a key</td><td data-l="Who does it">⚙️ Your computer</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
 </table>
-<p class="sub">The three variables are in the <code>.env</code> file, in the assistant's folder. Be careful with the voice: if the model name has a typo, Fish Audio still responds and charges you for the paid model. Credits from its app don't cover usage through a key.</p>
+<p class="sub">A model is the AI that does each job. The three names in capital letters are lines in the <code>.env</code> file, the settings text that sits in the assistant's folder. To change one, ask your AI. Be careful with the voice: if the model name has a typo, Fish Audio still answers and charges you for the paid model. The credits in its app don't cover usage by key.</p>
 </div></section>
 
 <section id="precisa"><div class="wrap">
@@ -569,17 +574,17 @@
 <h3>You need</h3>
 <ul class="lista sim">
 <li><div><strong>A computer with a microphone</strong><span>Windows, Mac, or Linux. We tested it on Linux. We haven't tested the other two yet.</span></div></li>
-<li><div><strong>Claude Code or Codex</strong><span>These are AIs that create files and run programs on your computer. They ask your permission first.</span></div></li>
-<li><div><strong>Node, version 20 or newer</strong><span>This is the engine that runs the assistant. Your AI installs it once you say yes.</span></div></li>
-<li><div><strong>Groq and Fish Audio accounts</strong><span>You only need them for real conversations. The demo opens without either one.</span></div></li>
+<li><div><strong>Codex or Claude Code</strong><span>These are AIs that create files and run programs on your computer, asking permission first. They come with the ChatGPT and Claude desktop apps.</span></div></li>
+<li><div><strong>Node, version 20 or newer</strong><span>It's the engine that runs the assistant. Your AI installs it once you say yes.</span></div></li>
+<li><div><strong>Groq and Fish Audio accounts</strong><span>Only when you're ready to talk for real. The demo opens without either one.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
 <h3>The kit doesn't promise</h3>
 <ul class="lista">
 <li><div><strong>That we've tested it with the real services</strong><span>Listening, thinking, and speaking were tested with simulated responses. We haven't tested the real Groq and Fish Audio yet.</span></div></li>
-<li><div><strong>The assistant from the movies</strong><span>The first version talks with you and remembers the current conversation. You add the rest later.</span></div></li>
-<li><div><strong>Total privacy</strong><span>With the keys in place, your voice and the text go through Groq and Fish Audio. For confidential topics, use jarvis-local.</span></div></li>
+<li><div><strong>The assistant from the movies</strong><span>The first one talks with you and remembers the current conversation. You add the rest later.</span></div></li>
+<li><div><strong>Total privacy</strong><span>With the keys, your voice and the text go through Groq and Fish Audio. For confidential topics, use jarvis-local.</span></div></li>
 <li><div><strong>Limits that last forever</strong><span>Free plans change. Check the website before you count on one.</span></div></li>
 </ul>
 </div>
@@ -589,16 +594,16 @@
 <section id="kit"><div class="wrap">
 <p class="kicker">What's in the kit</p>
 <h2>Everything you get, in one list</h2>
-<p class="sub">This kit helps you build your first voice assistant without writing code. You get everything in the list below. It's free, and it all comes in a single folder.</p>
+<p class="sub">This kit helps you build your first voice assistant without writing code. To do that, you get everything in the list below. It's free and it all comes in one folder.</p>
 <div class="duas">
 <div class="bloco">
-<h3>An assistant that's ready to open</h3>
+<h3>An assistant that opens right away</h3>
 <ul class="lista sim">
-<li><div><strong>A screen with five states</strong><span>idle, listening, thinking, speaking, and error, on top of any image you choose.</span></div></li>
-<li><div><strong>Chat by voice or text</strong><span>with captions on screen and memory of the current conversation.</span></div></li>
-<li><div><strong>A demo that needs no key</strong><span>so you can see it working before you create an account.</span></div></li>
+<li><div><strong>Screen with five states</strong><span>idle, listening, thinking, speaking, and error, on top of any image you want.</span></div></li>
+<li><div><strong>Talk by voice or by text</strong><span>with captions on the screen and memory of the current conversation.</span></div></li>
+<li><div><strong>Demo with no key</strong><span>so you can see it working before you create an account.</span></div></li>
 <li><div><strong>Key storage</strong><span>a field on the screen that saves only to your computer.</span></div></li>
-<li><div><strong>Daily counter and paid voice lock</strong><span>so limits and charges don't catch you by surprise.</span></div></li>
+<li><div><strong>Daily counter and paid voice lock</strong><span>so the limit and the charges don't catch you by surprise.</span></div></li>
 <li><div><strong>Its own window, optional</strong><span>it opens as an app instead of a browser tab.</span></div></li>
 </ul>
 </div>
@@ -608,8 +613,8 @@
 <li><div><strong><a href="https://inematds.github.io/jarvis-start/montador/?l=en/">Prompt builder</a></strong><span>writes the three texts in Portuguese, English, or Spanish.</span></div></li>
 <li><div><strong>Speaking style sheet</strong><span>a simple text you edit to change the personality.</span></div></li>
 <li><div><strong>Prompts for the next features</strong><span>nine of them, each with the care it needs.</span></div></li>
-<li><div><strong>Playbook</strong><span>the step-by-step guide to building everything from scratch.</span></div></li>
-<li><div><strong>12 tests</strong><span>they check the chat, the limit, the keys, and the three languages.</span></div></li>
+<li><div><strong>Playbook</strong><span>the manual for building everything from scratch, for anyone who wants to learn how it works inside.</span></div></li>
+<li><div><strong>12 automatic tests</strong><span>checks the program runs on its own: conversation, limit, keys, and the three languages.</span></div></li>
 </ul>
 </div>
 </div>
@@ -619,9 +624,10 @@
 <p class="kicker">In practice</p>
 <h2>To get started, paste this prompt into your AI</h2>
 <ol class="tres">
-<li><p>Open Claude Code or Codex in a new folder.</p></li>
-<li><p>Paste the prompt. The AI reads the kit, explains it, and waits for your yes.</p></li>
-<li><p>Watch the demo open. Only then create the accounts and enter the keys on the assistant's screen.</p></li>
+<li><p><strong>Install the AI that codes.</strong> Already use ChatGPT? Download the <a href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener">ChatGPT desktop app</a>, sign in with your account, and choose Codex in the sidebar. Pay for Claude? Download the <a href="https://claude.com/download" target="_blank" rel="noopener">Claude app</a> and open the Code tab.</p></li>
+<li><p><strong>Create an empty folder</strong> on your computer, for example “my-jarvis”, and choose that folder inside the app. That is where the AI will work.</p></li>
+<li><p><strong>Paste the prompt below and send it.</strong> The AI reads the kit, explains it, and waits for your yes. Then the demo opens in your browser.</p></li>
+<li><p><strong>Like it? Now create your accounts</strong> at <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq</a> and <a href="https://fish.audio" target="_blank" rel="noopener">Fish Audio</a> and enter the keys and the voice ID on the assistant's screen.</p></li>
 </ol>
 <div class="pedido">
 <div class="pedido-barra">
@@ -629,26 +635,28 @@
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
 </div>
-<pre id="pedidoTxt">Read the repository https://github.com/inematds/jarvis-start (the README and the app folder). Explain to me in plain language what the assistant does, what it doesn't do yet, and what I need to install. Don't install anything before I say yes.
+<pre id="pedidoTxt">Read the project https://github.com/inematds/jarvis-start (README and the app folder). Explain to me in plain language what the assistant does, what it doesn't do yet, and what I need to install. Don't install anything before I say yes.
 After I say yes:
 1. Download the kit into this folder, run the tests, and open the assistant in demo mode.
-2. Ask me for the assistant's name, what it should call me, and how it should talk. Update app/jarvis.json and app/personalidade.md.
+2. Ask me the assistant's name, what it should call me, and how it should talk. Adjust app/jarvis.json and app/personalidade.md.
 3. If I have an image for the face, use the image as the background and line up the center of the animation. Don't redraw the image in code.
 4. Walk me through creating the Groq key and the Fish Audio key, with an expiration date and a spending limit when the site allows it. I enter the keys on the assistant's screen, using the "Chaves" button. Never ask me to paste a key into this conversation.
-5. Run a test with me: I speak, and it answers out loud.
+5. Run a test with me: I speak, it answers out loud.
 Don't add computer control, email, phone, or files for now. Once the basics are solid, show me EVOLUCOES.md so I can pick one feature at a time.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
-<div class="bloco"><h3>Want to build your first one?</h3><p class="mut">Use the <a href="https://inematds.github.io/jarvis-start/montador/?l=en/">builder</a> in your browser. It doesn't install anything.</p></div>
-<div class="bloco"><h3>Where do I download it?</h3><p class="mut">There's no installer: your AI downloads it and opens it. The repository is <a href="https://github.com/inematds/jarvis-start" target="_blank" rel="noopener">github.com/inematds/jarvis-start</a>.</p></div>
-<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/inematds/jarvis-start/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build from scratch, see the <a href="https://github.com/inematds/jarvis-start/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+<div class="bloco"><h3>Prefer to choose everything first?</h3><p class="mut">Fill out the form in the <a href="https://inematds.github.io/jarvis-start/montador/?l=en/">builder</a>. It writes a prompt with your name, face, and style to use instead of this one.</p></div>
+<div class="bloco"><h3>Where do I download it?</h3><p class="mut">There is no installer: your AI downloads it and opens it. The repository, which is the project's folder on the internet, is <a href="https://github.com/inematds/jarvis-start" target="_blank" rel="noopener">github.com/inematds/jarvis-start</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/inematds/jarvis-start/blob/main/README.en.md" target="_blank" rel="noopener">README</a>, the project's technical page. To build it from scratch, see the <a href="https://github.com/inematds/jarvis-start/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
 </div>
 </div></div></section>
 
 <section id="video" data-gv-secao hidden><div class="wrap">
 <p class="kicker">Videos</p>
 <h2>Watch the project on video</h2>
+
+
 
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
 
@@ -662,12 +670,12 @@ Don't add computer control, email, phone, or files for now. Once the basics are 
 <p class="kicker">Measured</p>
 <h2>Checked against the tests and the official sites</h2>
 <div class="numeros">
-<div class="numero"><b>12 of 12</b><span>automated tests passing on December 25, 2026, with Groq and Fish Audio simulated on the computer itself.</span></div>
-<div class="numero"><b>100 per day</b><span>requests on Groq's free plan for each model the kit uses, with 10 per minute.</span></div>
+<div class="numero"><b>12 of 12</b><span>automated tests (checks the program runs on its own) passing on December 25, 2026, with Groq and Fish Audio simulated on the computer itself.</span></div>
+<div class="numero"><b>100 a day</b><span>prompts on Groq's free plan for each model the kit uses, at 10 per minute.</span></div>
 <div class="numero"><b>US$0</b><span>is the price of the voice model the kit uses on Fish Audio, for testing and development, with a fair use limit.</span></div>
-<div class="numero"><b>1 letter</b><span>wrong in that model's name and you get charged for the paid model instead, according to Fish Audio itself. The kit blocks it.</span></div>
+<div class="numero"><b>1 letter</b><span>wrong in that model's name and you get charged for the paid model, according to Fish Audio itself. The kit blocks that.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Sources, read on December 25, 2026: <a href="https://console.groq.com/docs/rate-limits">Groq limits</a>, <a href="https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits">pricing</a> and <a href="https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech">voice usage on Fish Audio</a>, <a href="https://claude.com/pricing">Claude plans</a> and <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">Codex on ChatGPT plans</a>.</p>
+<p class="sub" style="font-size:.93rem">Sources, read on December 25, 2026: <a href="https://console.groq.com/docs/rate-limits">Groq limits</a>, <a href="https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits">pricing</a> and <a href="https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech">voice usage on Fish Audio</a>, <a href="https://claude.com/pricing">Claude plans</a> and <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">Codex in ChatGPT plans</a>.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
@@ -683,6 +691,8 @@ Don't add computer control, email, phone, or files for now. Once the basics are 
 <details><summary>I got an error during the build. Now what?</summary><p>Copy the error message to the AI and say what you expected to see. Ask it to fix only that and run the tests again.</p></details>
 </div>
 </div></div></section>
+
+
 
 <section class="fecho"><div class="wrap">
 <h2>What will you name your assistant?</h2>
