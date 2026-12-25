@@ -298,7 +298,8 @@
 .js-cer div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--line);border-left:5px solid #facc15;border-radius:10px;margin:0 0 12px}
 .js-cer div:nth-child(2){margin-left:7%}.js-cer div:nth-child(3){margin-left:14%}.js-cer p{text-align:right;margin:6px 0 0}
 .js-ped{font-family:ui-monospace,monospace;font-size:.95rem}.js-ped p{margin:0;padding:8px 0;border-bottom:1px dashed var(--line)}.js-ped .ok{font-weight:700}
-#importantes figure.largo img{width:100%;max-width:760px;height:auto;border-radius:16px}
+#importantes figure.largo img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;border-radius:16px}
+@media(max-width:640px){.tabela-wrap{overflow:visible;background:none}.tabela-wrap::before{display:none}.tabela{min-width:0;display:block}.tabela thead,.tabela tr.cab{display:none}.tabela tbody{display:block}.tabela tr{display:block;padding:12px 14px;border-top:1px solid var(--line)}.tabela th,.tabela td{display:block;border:0;padding:3px 0;overflow-wrap:anywhere}.tabela tbody th{font-size:1.08rem;white-space:normal}.tabela td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
 </style>
 </head>
 <body>
@@ -310,7 +311,7 @@
     <span class="sep" aria-hidden="true">-</span>
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
-  <nav class="menu" aria-label="Seções"><a href="#jeitos">4 peças</a><a href="#evoluir">Depois</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
+  <nav class="menu" aria-label="Seções"><a href="#jeitos">4 peças</a><a href="#evoluir">Próximas funções</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">O que foi testado</a></nav>
   <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
 </div></div>
 
@@ -320,18 +321,18 @@
 <span class="marcao"><span class="nm">Jarvis Start</span> <span class="esp">O seu primeiro assistente de voz, sem programar</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">Você escolhe o rosto.</span> <span class="l">A IA escreve o código.</span> <span class="l">Ele responde em voz alta.</span></span>
 </h1>
-<p class="lead">Você já viu alguém conversar com um Jarvis e pensou que era coisa de programador. Não é mais. Este kit escreve o pedido que você cola no Claude Code ou no Codex e traz um assistente pronto para servir de base. Você decide o nome, o rosto, a voz e o jeito dele.</p>
+<p class="lead">Você já viu alguém conversar com um Jarvis e pensou que era coisa de programador. Não é mais. Você cola um pedido pronto em uma IA que programa, como o Codex, que vem com o ChatGPT, ou o Claude Code, que vem com o Claude pago. Ela monta o assistente no seu computador, com o nome, o rosto, a voz e o jeito que você quiser.</p>
 </div>
 <figure class="f2"><img alt="Banner Jarvis Start: o seu primeiro assistente de voz" height="788" src="assets/banner.jpg" width="1400"/></figure>
 <div class="h-bot">
 <div class="cta">
 <a class="btn" href="#comecar">Copiar o pedido e começar</a>
-<a class="btn ghost" href="https://inematds.github.io/jarvis-start/montador/?l=">Montar o meu Jarvis</a>
+<a class="btn ghost" href="https://inematds.github.io/jarvis-start/montador/?l=">Escolher o rosto e o jeito antes</a>
 </div>
 <ul class="fatos">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis. O montador roda no navegador, sem instalar nada.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>O kit é grátis, e o Codex vem até no ChatGPT gratuito.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>O assistente abre em demonstração, antes de você criar qualquer conta.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>As chaves ficam só no seu computador, nunca na conversa com a IA.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Testado no Linux, com respostas simuladas. Windows e Mac ainda não.</span></li>
 </ul>
 </div>
 <figure class="f1"><img alt="Notebook, microfone e um círculo de luz azul sobre uma mesa" height="733" src="assets/hero.jpg" width="1100"/></figure>
@@ -373,15 +374,15 @@
 </div></section>
 
 <section id="passos"><div class="wrap">
-<figure class="largo topo-sec"><img alt="As etapas do kit: rosto, voz, cérebro, pedido, construção e conversa" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<figure class="largo topo-sec"><img alt="O seu Jarvis, da ideia à conversa: rosto, voz, cérebro, pedido, construção e conversa" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
 <hr class="risco"/>
 <p class="kicker">Como funciona</p>
 <h2>Da ideia à primeira conversa, em 4 passos</h2>
-<p class="sub">Você decide e testa. A IA constrói.</p>
+<p class="sub">Tem pressa? Vá direto ao <a href="#comecar">pedido pronto</a>: a IA abre a demonstração, pergunta o nome e o jeito, e você troca o rosto depois. Os 4 passos abaixo são para quem quer escolher tudo antes. Os dois caminhos chegam ao mesmo assistente.</p>
 <div class="passos">
 <article class="passo">
 <header><span class="n">1</span><h3>Você preenche a ficha</h3></header>
-<div class="quem"><span class="tag">Você</span><p>No montador, escolhe nome, jeito de falar, cor da tela e o seu tipo de computador.</p></div>
+<div class="quem"><span class="tag">Você</span><p>No <a href="https://inematds.github.io/jarvis-start/montador/?l=">montador</a>, escolhe nome, jeito de falar, cor da tela e o seu tipo de computador.</p></div>
 <div class="quem"><span class="tag prog">O programa</span><p>Escreve três textos: o pedido do rosto, o pedido de construção e a mensagem de abertura.</p></div>
 <p class="porque"><span>Por quê</span> Pedido vago gera assistente genérico. A ficha faz as perguntas que você esqueceria.</p>
 </article>
@@ -392,13 +393,13 @@
 </article>
 <article class="passo">
 <header><span class="n">3</span><h3>A IA constrói</h3></header>
-<div class="quem"><span class="tag">Você</span><p>Abre o Claude Code ou o Codex, anexa a imagem e o pedido, cola a mensagem de abertura e diz sim ao plano.</p></div>
-<div class="quem"><span class="tag ia">A IA</span><p>Parte da base pronta, coloca a sua imagem e o jeito que você escolheu, e roda os testes.</p></div>
+<div class="quem"><span class="tag">Você</span><p>Abre o Codex ou o Claude Code (<a href="#comecar">veja como instalar</a>), anexa a imagem e o pedido, cola a mensagem de abertura e diz sim ao plano.</p></div>
+<div class="quem"><span class="tag ia">A IA</span><p>Parte da base pronta, coloca a sua imagem e o jeito que você escolheu, e roda as conferências do kit.</p></div>
 <p class="porque"><span>Por quê</span> Partir de algo que já abre evita passar horas consertando o começo. Do zero, reserve de 30 a 60 minutos ou mais.</p>
 </article>
 <article class="passo">
 <header><span class="n">4</span><h3>Você coloca as chaves e conversa</h3></header>
-<div class="quem"><span class="tag">Você</span><p>Na tela do assistente, clica em Chaves, cola a do cérebro e a da voz e clica no círculo para falar.</p></div>
+<div class="quem"><span class="tag">Você</span><p>Na tela do assistente, clica em Chaves e preenche três campos: a chave do cérebro, a chave da voz e o ID, que é o código da voz escolhida. Depois clica no círculo e fala.</p></div>
 <p class="porque"><span>Por quê</span> A chave vai direto para o seu computador, sem passar pela conversa com a IA.</p>
 </article>
 </div>
@@ -427,20 +428,20 @@
 <div class="jl-txt">
 <p class="num">Peça 2</p>
 <h3>A voz</h3>
-<p class="bom">Você escuta as opções e copia o número da que gostou.</p>
-<p>A Fish Audio tem uma biblioteca de vozes. Você busca, escuta, abre os três pontinhos e copia o ID, que é o número daquela voz. Depois cria a chave na área de API. Sem isso, o assistente fala com a voz que já vem no seu computador.</p>
+<p class="bom">Você escuta as opções e copia o código da voz de que gostou.</p>
+<p>A Fish Audio tem uma biblioteca de vozes. Você busca, escuta, abre os três pontinhos e copia o ID, que é o código daquela voz. Depois cria a chave, na área do site chamada API. Sem isso, o assistente fala com a voz que já vem no seu computador.</p>
 <p class="analogia">Prefira uma voz da biblioteca com uso liberado ou a sua própria. Imitar a voz de um ator pode trazer problema, principalmente se você publicar vídeos.</p>
 <ul class="chips"><li>ID da voz</li><li>chave da voz</li><li>modelo grátis para testar</li></ul>
 </div>
 </article>
 <article class="jeito-l">
 <div class="scan" data-cena="4"><div class="ctl"><span>Uma pergunta, por dentro</span><button data-btn="" type="button">Pausar</button></div>
-<div class="js-cer"><div data-at="1"><b>1. Ouvidos</b><span>som vira texto</span></div><div data-at="2"><b>2. Cérebro</b><span>texto vira resposta</span></div><div data-at="3"><b>3. Voz</b><span>resposta vira som</span></div><p data-at="4">Conversas hoje: <b>1</b> de 100</p></div></div>
+<div class="js-cer"><div data-at="1"><b>1. Ouvidos</b><span>som vira texto</span></div><div data-at="2"><b>2. Cérebro</b><span>texto vira resposta</span></div><div data-at="3"><b>3. Voz</b><span>resposta vira som</span></div><p data-at="4">Falas hoje: <b>1</b> de 100</p></div></div>
 <div class="jl-txt">
 <p class="num">Peça 3</p>
 <h3>O cérebro e os ouvidos</h3>
 <p class="bom">Uma chave só faz as duas coisas: ouvir e pensar.</p>
-<p>A Groq, com Q no fim, é um serviço que responde rápido e tem um plano grátis. Você cria a conta, entra em API Keys, cria uma chave e copia na hora, porque ela não aparece de novo. Quem já paga a API da OpenAI pode pedir à IA para trocar o cérebro.</p>
+<p>A Groq, com Q no fim, é um serviço que responde rápido e tem um plano grátis. Você cria a conta, entra em API Keys, cria uma chave e copia na hora, porque ela não aparece de novo. Quem já usa outro serviço, como o da OpenAI, pode pedir à IA para trocar o cérebro.</p>
 <p class="analogia">Dê validade à chave e apague as que não usa mais. Se uma vazar, você desliga só aquela.</p>
 <ul class="chips"><li>uma chave</li><li>10 pedidos por minuto</li><li>100 por dia no grátis</li></ul>
 </div>
@@ -460,11 +461,11 @@
 </div>
 <div class="tabela-wrap">
 <table class="tabela">
-<thead><tr><th></th><th>Rosto</th><th>Voz</th><th>Cérebro</th><th>Pedido</th></tr></thead>
+<thead><tr class="cab"><th></th><th>Rosto</th><th>Voz</th><th>Cérebro</th><th>Pedido</th></tr></thead>
 <tbody>
-<tr><th>Onde você consegue</th><td>ChatGPT ou outra IA de imagem</td><td>Fish Audio</td><td>Groq</td><td>montador deste kit</td></tr>
-<tr><th>O que você leva</th><td>um arquivo de imagem</td><td>uma chave e o ID da voz</td><td>uma chave</td><td>um arquivo de texto</td></tr>
-<tr><th>Sem isso</th><td>usa a tela que vem no kit</td><td>usa a voz do computador</td><td>fica em demonstração</td><td>a IA adivinha o que você quer</td></tr>
+<tr><th>Onde você consegue</th><td data-l="Rosto">ChatGPT ou outra IA de imagem</td><td data-l="Voz">Fish Audio</td><td data-l="Cérebro">Groq</td><td data-l="Pedido">montador deste kit</td></tr>
+<tr><th>O que você leva</th><td data-l="Rosto">um arquivo de imagem</td><td data-l="Voz">uma chave e o ID da voz</td><td data-l="Cérebro">uma chave</td><td data-l="Pedido">um arquivo de texto</td></tr>
+<tr><th>Sem isso</th><td data-l="Rosto">usa a tela que vem no kit</td><td data-l="Voz">usa a voz do computador</td><td data-l="Cérebro">fica em demonstração</td><td data-l="Pedido">a IA adivinha o que você quer</td></tr>
 </tbody>
 </table>
 </div>
@@ -476,29 +477,29 @@
 <p class="sub">Mapas na tela, controle com as mãos, ligação no celular: isso impressiona nos vídeos, mas vem depois. <strong>Nenhuma destas funções está pronta no kit.</strong> Ele traz o pedido de cada uma, para você colar quando o básico estiver firme.</p>
 <div class="tabela-wrap">
 <table class="tabela">
-<thead><tr><th>Função</th><th>O que ele passa a fazer</th><th>O que pede de você</th><th>O cuidado</th></tr></thead>
+<thead><tr class="cab"><th>Função</th><th>O que ele passa a fazer</th><th>O que pede de você</th><th>O cuidado</th></tr></thead>
 <tbody>
-<tr><th>Memória</th><td>lembra do que você contou em outros dias</td><td>só o seu sim</td><td>poder ver e apagar o que ele guardou</td></tr>
-<tr><th>Mapas</th><td>“mostra o mapa de Tóquio” abre uma janela na tela</td><td>internet</td><td>nenhum dado seu envolvido</td></tr>
-<tr><th>Controle com as mãos</th><td>move e fecha janelas com gestos na câmera</td><td>câmera e boa luz</td><td>a imagem não sai do computador</td></tr>
-<tr><th>Abrir programas</th><td>“abre o navegador” funciona</td><td>uma lista de programas permitidos</td><td>nunca liberar qualquer comando</td></tr>
-<tr><th>Criar arquivos</th><td>salva textos e documentos</td><td>uma pasta só para ele</td><td>nunca apagar nem sair da pasta</td></tr>
-<tr><th>Gmail, agenda e Notion</th><td>lê compromissos e resume mensagens</td><td>ligar cada conta</td><td>começar só com leitura; enviar pede o seu sim</td></tr>
-<tr><th>Números das redes</th><td>conta seguidores e alcance do seu Instagram, por exemplo</td><td>conta profissional ligada</td><td>só leitura</td></tr>
-<tr><th>Ligar para o seu celular</th><td>avisa de algo importante por telefone</td><td>um serviço de telefonia, que é pago</td><td>ligar só para o seu número, com teto por dia</td></tr>
-<tr><th>Melhorar a si mesmo</th><td>você pede uma função e ele prepara a mudança</td><td>o Claude Code ou o Codex por trás</td><td>só instala depois que você aprova</td></tr>
+<tr><th>Memória</th><td data-l="O que ele passa a fazer">lembra do que você contou em outros dias</td><td data-l="O que pede de você">só o seu sim</td><td data-l="O cuidado">poder ver e apagar o que ele guardou</td></tr>
+<tr><th>Mapas</th><td data-l="O que ele passa a fazer">“mostra o mapa de Tóquio” abre uma janela na tela</td><td data-l="O que pede de você">internet</td><td data-l="O cuidado">nenhum dado seu envolvido</td></tr>
+<tr><th>Controle com as mãos</th><td data-l="O que ele passa a fazer">move e fecha janelas com gestos na câmera</td><td data-l="O que pede de você">câmera e boa luz</td><td data-l="O cuidado">a imagem não sai do computador</td></tr>
+<tr><th>Abrir programas</th><td data-l="O que ele passa a fazer">“abre o navegador” funciona</td><td data-l="O que pede de você">uma lista de programas permitidos</td><td data-l="O cuidado">nunca liberar qualquer comando</td></tr>
+<tr><th>Criar arquivos</th><td data-l="O que ele passa a fazer">salva textos e documentos</td><td data-l="O que pede de você">uma pasta só para ele</td><td data-l="O cuidado">nunca apagar nem sair da pasta</td></tr>
+<tr><th>Gmail, agenda e Notion</th><td data-l="O que ele passa a fazer">lê compromissos e resume mensagens</td><td data-l="O que pede de você">ligar cada conta</td><td data-l="O cuidado">começar só com leitura; enviar pede o seu sim</td></tr>
+<tr><th>Números das redes</th><td data-l="O que ele passa a fazer">conta seguidores e alcance do seu Instagram, por exemplo</td><td data-l="O que pede de você">conta profissional ligada</td><td data-l="O cuidado">só leitura</td></tr>
+<tr><th>Ligar para o seu celular</th><td data-l="O que ele passa a fazer">avisa de algo importante por telefone</td><td data-l="O que pede de você">um serviço de telefonia, que é pago</td><td data-l="O cuidado">ligar só para o seu número, com teto por dia</td></tr>
+<tr><th>Melhorar a si mesmo</th><td data-l="O que ele passa a fazer">você pede uma função e ele prepara a mudança</td><td data-l="O que pede de você">o Claude Code ou o Codex por trás</td><td data-l="O cuidado">só instala depois que você aprova</td></tr>
 </tbody>
 </table>
 </div>
-<p class="analogia"><b>Como no dia a dia:</b> ninguém entrega o cofre a quem começou ontem. Primeiro ele conversa bem. Depois lê. Só no fim ele age, e sempre perguntando.</p>
+<p class="analogia"><b>Como no dia a dia:</b> ninguém entrega o cofre a quem começou ontem. Primeiro ele conversa bem. Depois lê. Só no fim ele age, e sempre perguntando. Automatizar o seu negócio é a soma disso: ler, preparar e agir com o seu sim.</p>
 <h3 style="margin-top:34px">Já passou desta fase? Outros caminhos grátis do INEMA</h3>
 <div class="tabela-wrap">
 <table class="tabela">
-<thead><tr><th>Você quer</th><th>Projeto</th><th>Precisa de</th></tr></thead>
+<thead><tr class="cab"><th>Você quer</th><th>Projeto</th><th>Precisa de</th></tr></thead>
 <tbody>
-<tr><td>tudo no seu computador, sem serviço na internet</td><td><a href="https://inematds.github.io/jarvis-local/guia/">jarvis-local</a></td><td>placa de vídeo forte ou Mac com chip Apple</td></tr>
-<tr><td>um assistente que clica nos programas por você</td><td><a href="https://inematds.github.io/hover/guia/">hover</a></td><td>instalar o programa e autorizar cada ação</td></tr>
-<tr><td>usar o cérebro da assinatura que você já paga</td><td><a href="https://inematds.github.io/jarvis-na-pratica/guia/">jarvis-na-pratica</a></td><td>computador ou servidor Linux</td></tr>
+<tr><td data-l="Você quer">tudo no seu computador, sem serviço na internet</td><td data-l="Projeto"><a href="https://inematds.github.io/jarvis-local/guia/">jarvis-local</a></td><td data-l="Precisa de">placa de vídeo forte ou Mac com chip Apple</td></tr>
+<tr><td data-l="Você quer">um assistente que clica nos programas por você</td><td data-l="Projeto"><a href="https://inematds.github.io/hover/guia/">hover</a></td><td data-l="Precisa de">instalar o programa e autorizar cada ação</td></tr>
+<tr><td data-l="Você quer">usar o cérebro da assinatura que você já paga</td><td data-l="Projeto"><a href="https://inematds.github.io/jarvis-na-pratica/guia/">jarvis-na-pratica</a></td><td data-l="Precisa de">computador ou servidor Linux</td></tr>
 </tbody>
 </table>
 </div>
@@ -509,22 +510,22 @@
 <h2>Duas perguntas antes de começar</h2>
 <div class="questao">
 <h3 class="q-tit">1. O grátis aguenta o dia inteiro?</h3>
-<figure class="largo"><img alt="Uma ampulheta com luz azul quase no fim" height="507" loading="lazy" src="assets/questao-limite.jpg" width="760"/></figure>
-<p class="sub">Aguenta umas 100 conversas. É o limite diário que a Groq publica para o plano grátis em cada modelo, com 10 pedidos por minuto. Para aprender e usar no dia a dia, costuma sobrar. Para deixar ligado respondendo a tudo, não.</p>
+<figure class="largo"><img alt="Uma ampulheta com luz azul quase no fim" height="562" loading="lazy" src="assets/questao-limite.jpg" width="1312"/></figure>
+<p class="sub">Aguenta umas 100 falas suas com resposta. Cada fala gasta um pedido para ouvir e um para pensar, e a Groq dá 100 por dia de cada um no plano grátis, com 10 por minuto. Para aprender e usar no dia a dia, costuma sobrar. Para deixar ligado respondendo a tudo, não.</p>
 <div class="duas">
 <div class="bloco"><h3>O que gasta à toa</h3><p>Um assistente que escuta o tempo todo ou consulta coisas sozinho consome o limite sem você perceber. Por isso a base só chama o serviço quando você clica e fala.</p></div>
-<div class="bloco"><h3>Quando acaba</h3><p>Ele avisa na tela, em português, e mostra quantas conversas você já usou. Criar outra chave na mesma conta não aumenta o limite: ele vale para a conta toda.</p></div>
+<div class="bloco"><h3>Quando acaba</h3><p>Ele avisa na tela, em português, e mostra quantas falas você já usou. Criar outra chave na mesma conta não aumenta o limite: ele vale para a conta toda.</p></div>
 </div>
 <p class="analogia"><b>Como no dia a dia:</b> é como um pacote de ligações do celular. Se você liga quando precisa, chega ao fim do dia. Se deixa a linha aberta, acaba de manhã.</p>
 </div>
 <div class="questao">
 <h3 class="q-tit">2. Onde eu guardo as chaves?</h3>
-<figure class="largo"><img alt="Uma chave de metal guardada em uma caixa de aço aberta" height="507" loading="lazy" src="assets/questao-chave.jpg" width="760"/></figure>
+<figure class="largo"><img alt="Uma chave de metal guardada em uma caixa de aço aberta" height="562" loading="lazy" src="assets/questao-chave.jpg" width="1312"/></figure>
 <p class="sub">Na tela do assistente, que as grava em um arquivo do seu computador. Não em bloco de notas na nuvem, nem em conversa com a IA.</p>
 <div class="duas">
 <div class="bloco"><h3>O que o kit já faz</h3>
 <ul class="lista sim">
-<li><div><strong>Guarda só no seu computador</strong><span>em um arquivo que não vai para o GitHub.</span></div></li>
+<li><div><strong>Guarda só no seu computador</strong><span>em um arquivo que não é publicado com o projeto.</span></div></li>
 <li><div><strong>Nunca mostra de volta</strong><span>nem na tela, nem no registro do programa.</span></div></li>
 <li><div><strong>Retira do pedido</strong><span>se você colar uma chave no montador por engano, ele tira os formatos mais comuns e avisa.</span></div></li>
 </ul></div>
@@ -546,19 +547,19 @@
 <div class="tres-c">
 <div class="bloco"><h3>🧠 IA por assinatura</h3><p class="mut">Claude Code ou Codex constroem o assistente. Gastam a cota, o limite de uso que já vem no seu plano. O Lovable também serve para criar aplicativos, mas este kit foi escrito para os dois primeiros.</p></div>
 <div class="bloco"><h3>⚙️ Programa na sua máquina</h3><p class="mut">Montador, tela, animação, legenda, guarda das chaves e voz do computador. Não custam nada.</p></div>
-<div class="bloco"><h3>🔌 API de serviço</h3><p class="mut">Groq para ouvir e pensar, Fish Audio para falar. Grátis até o limite. O kit bloqueia a voz paga até você liberar.</p></div>
+<div class="bloco"><h3>🔌 API de serviço</h3><p class="mut">Sites que o assistente chama pela internet: Groq para ouvir e pensar, Fish Audio para falar. Grátis até o limite. O kit bloqueia a voz paga até você liberar.</p></div>
 </div>
 <table class="tabela">
-<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
-<tr><td>Escrever os pedidos</td><td>⚙️ Montador</td><td>nada</td><td>não usa modelo</td></tr>
-<tr><td>Criar o rosto</td><td>🧠 A sua IA de imagem</td><td>uso do seu plano, até o grátis</td><td>na sua própria IA</td></tr>
-<tr><td>Construir e testar</td><td>🧠 Claude Code ou Codex</td><td>cota do seu plano</td><td>na sua própria IA</td></tr>
-<tr><td>Ouvir você</td><td>🔌 Groq</td><td>limite grátis do dia</td><td><code>JARVIS_OUVIDO</code></td></tr>
-<tr><td>Pensar a resposta</td><td>🔌 Groq</td><td>limite grátis do dia</td><td><code>JARVIS_CEREBRO</code></td></tr>
-<tr><td>Falar</td><td>🔌 Fish Audio</td><td>nada no modelo grátis</td><td><code>FISH_MODELO</code></td></tr>
-<tr><td>Falar sem chave</td><td>⚙️ Seu computador</td><td>nada</td><td>não usa modelo</td></tr>
+<tr class="cab"><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Escrever os pedidos</td><td data-l="Quem faz">⚙️ Montador</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Criar o rosto</td><td data-l="Quem faz">🧠 A sua IA de imagem</td><td data-l="O que gasta">uso do seu plano, até o grátis</td><td data-l="Onde se troca o modelo">na sua própria IA</td></tr>
+<tr><td data-l="Etapa">Construir e testar</td><td data-l="Quem faz">🧠 Claude Code ou Codex</td><td data-l="O que gasta">cota do seu plano</td><td data-l="Onde se troca o modelo">na sua própria IA</td></tr>
+<tr><td data-l="Etapa">Ouvir você</td><td data-l="Quem faz">🔌 Groq</td><td data-l="O que gasta">limite grátis do dia</td><td data-l="Onde se troca o modelo"><code>JARVIS_OUVIDO</code></td></tr>
+<tr><td data-l="Etapa">Pensar a resposta</td><td data-l="Quem faz">🔌 Groq</td><td data-l="O que gasta">limite grátis do dia</td><td data-l="Onde se troca o modelo"><code>JARVIS_CEREBRO</code></td></tr>
+<tr><td data-l="Etapa">Falar</td><td data-l="Quem faz">🔌 Fish Audio</td><td data-l="O que gasta">nada no modelo grátis</td><td data-l="Onde se troca o modelo"><code>FISH_MODELO</code></td></tr>
+<tr><td data-l="Etapa">Falar sem chave</td><td data-l="Quem faz">⚙️ Seu computador</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
 </table>
-<p class="sub">As três variáveis ficam no arquivo <code>.env</code>, na pasta do assistente. Atenção na voz: se o nome do modelo tiver erro de digitação, a Fish Audio atende e cobra como o modelo pago. Os créditos do aplicativo dela não pagam o uso por chave.</p>
+<p class="sub">Modelo é a IA que faz cada trabalho. Os três nomes em letras maiúsculas são linhas do arquivo <code>.env</code>, o texto de configuração que fica na pasta do assistente. Para trocar, peça à sua IA. Atenção na voz: se o nome do modelo tiver erro de digitação, a Fish Audio atende e cobra como o modelo pago. Os créditos do aplicativo dela não pagam o uso por chave.</p>
 </div></section>
 
 <section id="precisa"><div class="wrap">
@@ -569,7 +570,7 @@
 <h3>Você precisa de</h3>
 <ul class="lista sim">
 <li><div><strong>Um computador com microfone</strong><span>Windows, Mac ou Linux. Testamos no Linux; nos outros dois, ainda não.</span></div></li>
-<li><div><strong>Claude Code ou Codex</strong><span>são IAs que criam arquivos e rodam programas no seu computador, pedindo licença.</span></div></li>
+<li><div><strong>Codex ou Claude Code</strong><span>são IAs que criam arquivos e rodam programas no seu computador, pedindo licença. Vêm nos aplicativos de computador do ChatGPT e do Claude.</span></div></li>
 <li><div><strong>Node, versão 20 ou mais nova</strong><span>é o motor que faz o assistente rodar. A sua IA instala com o seu sim.</span></div></li>
 <li><div><strong>Contas na Groq e na Fish Audio</strong><span>só na hora de conversar de verdade. A demonstração abre sem nenhuma.</span></div></li>
 </ul>
@@ -608,8 +609,8 @@
 <li><div><strong><a href="https://inematds.github.io/jarvis-start/montador/?l=">Montador do pedido</a></strong><span>escreve os três textos em português, inglês ou espanhol.</span></div></li>
 <li><div><strong>Ficha do jeito de falar</strong><span>um texto simples que você edita para mudar a personalidade.</span></div></li>
 <li><div><strong>Pedidos das próximas funções</strong><span>nove, cada um com o cuidado que precisa.</span></div></li>
-<li><div><strong>Playbook</strong><span>o passo a passo para montar tudo do zero.</span></div></li>
-<li><div><strong>12 testes</strong><span>conferem conversa, limite, chaves e os três idiomas.</span></div></li>
+<li><div><strong>Playbook</strong><span>o manual para montar tudo do zero, para quem quer aprender por dentro.</span></div></li>
+<li><div><strong>12 testes automáticos</strong><span>conferências que o programa faz sozinho: conversa, limite, chaves e os três idiomas.</span></div></li>
 </ul>
 </div>
 </div>
@@ -619,9 +620,10 @@
 <p class="kicker">Na prática</p>
 <h2>Para começar, cole este pedido na sua IA</h2>
 <ol class="tres">
-<li><p>Abra o Claude Code ou o Codex numa pasta nova.</p></li>
-<li><p>Cole o pedido. A IA lê o kit, explica e espera o seu sim.</p></li>
-<li><p>Veja a demonstração abrir. Só depois crie as contas e coloque as chaves na tela do assistente.</p></li>
+<li><p><strong>Instale a IA que programa.</strong> Já usa o ChatGPT? Baixe o <a href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener">aplicativo de computador do ChatGPT</a>, entre com a sua conta e escolha Codex na barra lateral. Paga o Claude? Baixe o <a href="https://claude.com/download" target="_blank" rel="noopener">aplicativo do Claude</a> e abra a aba Code.</p></li>
+<li><p><strong>Crie uma pasta vazia</strong> no computador, por exemplo “meu-jarvis”, e escolha essa pasta dentro do aplicativo. É nela que a IA vai trabalhar.</p></li>
+<li><p><strong>Cole o pedido abaixo e envie.</strong> A IA lê o kit, explica e espera o seu sim. Depois a demonstração abre no navegador.</p></li>
+<li><p><strong>Gostou? Aí sim crie as contas</strong> na <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq</a> e na <a href="https://fish.audio" target="_blank" rel="noopener">Fish Audio</a> e coloque as chaves na tela do assistente.</p></li>
 </ol>
 <div class="pedido">
 <div class="pedido-barra">
@@ -629,7 +631,7 @@
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
 </div>
-<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/jarvis-start (README e a pasta app). Me explique em linguagem simples o que o assistente faz, o que ele ainda não faz e o que eu preciso instalar. Não instale nada antes do meu sim.
+<pre id="pedidoTxt">Leia o projeto https://github.com/inematds/jarvis-start (README e a pasta app). Me explique em linguagem simples o que o assistente faz, o que ele ainda não faz e o que eu preciso instalar. Não instale nada antes do meu sim.
 Depois do meu sim:
 1. Baixe o kit nesta pasta, rode os testes e abra o assistente em modo de demonstração.
 2. Me pergunte o nome do assistente, como ele deve me chamar e o jeito de falar. Ajuste app/jarvis.json e app/personalidade.md.
@@ -640,9 +642,9 @@ Não acrescente controle do computador, e-mail, telefone nem arquivos agora. Qua
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
-<div class="bloco"><h3>Quer montar o seu primeiro?</h3><p class="mut">Use o <a href="https://inematds.github.io/jarvis-start/montador/?l=">montador</a> no navegador. Ele não instala nada.</p></div>
-<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: a sua IA baixa e abre. O repositório é <a href="https://github.com/inematds/jarvis-start" target="_blank" rel="noopener">github.com/inematds/jarvis-start</a>.</p></div>
-<div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/inematds/jarvis-start/blob/main/README.md" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="https://github.com/inematds/jarvis-start/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+<div class="bloco"><h3>Prefere escolher tudo antes?</h3><p class="mut">Preencha a ficha no <a href="https://inematds.github.io/jarvis-start/montador/?l=">montador</a>. Ele escreve um pedido com o seu nome, rosto e jeito, no lugar deste.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: a sua IA baixa e abre. O repositório, que é a pasta do projeto na internet, é <a href="https://github.com/inematds/jarvis-start" target="_blank" rel="noopener">github.com/inematds/jarvis-start</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/inematds/jarvis-start/blob/main/README.md" target="_blank" rel="noopener">README</a>, a página técnica do projeto. Para montar do zero, veja o <a href="https://github.com/inematds/jarvis-start/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
 </div>
 </div></div></section>
 
@@ -657,7 +659,7 @@ Não acrescente controle do computador, e-mail, telefone nem arquivos agora. Qua
 <p class="kicker">Medido</p>
 <h2>Conferido nos testes e nos sites oficiais</h2>
 <div class="numeros">
-<div class="numero"><b>12 de 12</b><span>testes automáticos passando em 25/12/2026, com a Groq e a Fish Audio simuladas no próprio computador.</span></div>
+<div class="numero"><b>12 de 12</b><span>testes automáticos (conferências que o programa faz sozinho) passando em 25/12/2026, com a Groq e a Fish Audio simuladas no próprio computador.</span></div>
 <div class="numero"><b>100 por dia</b><span>pedidos no plano grátis da Groq em cada modelo que o kit usa, com 10 por minuto.</span></div>
 <div class="numero"><b>US$ 0</b><span>é o preço do modelo de voz que o kit usa na Fish Audio, para teste e desenvolvimento, com limite de uso justo.</span></div>
 <div class="numero"><b>1 letra</b><span>errada no nome desse modelo e a cobrança vira a do modelo pago, segundo a própria Fish Audio. O kit bloqueia.</span></div>

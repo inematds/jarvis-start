@@ -46,7 +46,7 @@ Meu computador: ${d.sistema}. ${abrir}
 
 ## Limite grátis
 - O plano grátis da Groq permite 10 pedidos por minuto e 100 por dia em cada um desses modelos. Só chame quando eu falar, nunca em segundo plano.
-- Mostre quantas conversas já usei hoje e avise em português quando o limite acabar.
+- Mostre quantas falas já usei hoje e avise em português quando o limite acabar.
 
 ## Fora desta primeira versão
 Nada de controlar o computador, ler e-mail, ligar para telefone ou mexer em arquivos. Isso vem depois, uma função por vez.
@@ -99,7 +99,7 @@ My computer: ${d.sistema}. ${abrir}
 
 ## Free limit
 - The free Groq plan allows 10 requests a minute and 100 a day on each of these models. Call it only when I speak, never in the background.
-- Show how many chats I used today and tell me clearly when the limit is reached.
+- Show how many questions I asked today and tell me clearly when the limit is reached.
 
 ## Not in this first version
 No computer control, email, phone calls or file changes. Those come later, one feature at a time.
@@ -152,7 +152,7 @@ Mi computadora: ${d.sistema}. ${abrir}
 
 ## Límite gratis
 - El plan gratis de Groq permite 10 pedidos por minuto y 100 por día en cada uno de esos modelos. Llama solo cuando yo hable, nunca en segundo plano.
-- Muestra cuántas conversaciones usé hoy y avísame con claridad cuando se acabe el límite.
+- Muestra cuántas preguntas hice hoy y avísame con claridad cuando se acabe el límite.
 
 ## Fuera de esta primera versión
 Nada de controlar la computadora, leer correos, llamar por teléfono ni tocar archivos. Eso viene después, una función a la vez.

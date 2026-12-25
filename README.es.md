@@ -6,7 +6,7 @@
 
 ## Qué es
 
-Quieres un asistente tuyo, que escucha, piensa y responde en voz alta, con el nombre y la cara que tú elijas. Este kit gratuito escribe el pedido que pegas en Claude Code o en Codex y trae una base lista, que ya abre en modo de demostración antes de que crees cualquier cuenta. Para construirlo, necesitas una computadora con micrófono, Node 20 o más nuevo y una de esas dos IA. El primer asistente conversa; manejar la computadora, leer el correo y llamar al celular quedan para después, una función a la vez.
+Quieres un asistente tuyo, que escucha, piensa y responde en voz alta, con el nombre y la cara que tú elijas. Este kit gratuito escribe el pedido que pegas en una IA que programa (Codex, que viene en la aplicación de computadora de ChatGPT, o Claude Code, que viene en la de Claude) y trae una base lista, que ya abre en modo de demostración antes de que crees cualquier cuenta. Para construirlo, necesitas una computadora con micrófono, Node 20 o más nuevo y una de esas dos IA. El primer asistente conversa; manejar la computadora, leer el correo y llamar al celular quedan para después, una función a la vez.
 
 ## 📖 Guía de uso
 
@@ -20,14 +20,16 @@ Después de mi sí:
 1. Descarga el kit en esta carpeta, corre las pruebas y abre el asistente en modo de demostración.
 2. Pregúntame el nombre del asistente, cómo debe llamarme y la forma de hablar. Ajusta app/jarvis.json y app/personalidade.md.
 3. Si tengo una imagen para el rostro, usa la imagen como fondo y ajusta el centro de la animación. No redibujes la imagen en código.
-4. Guíame para crear la clave de Groq y la de Fish Audio, con vencimiento y tope de gasto cuando el sitio lo permita. Yo pongo las claves en la pantalla del asistente, en el botón Claves. Nunca me pidas pegar una clave en esta conversación.
+4. Guíame para crear la clave de Groq y la de Fish Audio, con vencimiento y tope de gasto cuando el sitio lo permita. Yo pongo las claves en la pantalla del asistente, en el botón Claves. Nunca me pidas que pegue una clave en esta conversación.
 5. Haz una prueba conmigo: yo hablo, él responde en voz alta.
 No agregues control de la computadora, correo, teléfono ni archivos por ahora. Cuando lo básico esté firme, muéstrame el EVOLUCOES.es.md para que yo elija una función a la vez.
 ```
 
+¿Todavía no tienes una de esas IA? Descarga la [aplicación de computadora de ChatGPT](https://learn.chatgpt.com/docs/app) y elige Codex en la barra lateral, o la [aplicación de Claude](https://claude.com/download) y abre la pestaña Code. Crea una carpeta vacía, elige esa carpeta en la aplicación y pega el pedido.
+
 ## Cuánto cuesta
 
-El kit, el armador y la demostración son gratis. Para conversar de verdad, Groq tiene un plan gratis (100 pedidos por día y 10 por minuto en cada modelo que usa el kit) y Fish Audio tiene un modelo de voz a US$ 0 para pruebas y desarrollo, con uso justo. Para construir, Codex viene en todos los planes de ChatGPT, incluso en el gratuito, con menos uso; Claude Code viene en Claude Pro, de US$ 20 al mes. Valores leídos en los sitios oficiales el 25/12/2026.
+El kit, el armador y la demostración son gratis. Para conversar de verdad, Groq tiene un plan gratis (100 pedidos por día y 10 por minuto en cada modelo que usa el kit, es decir, unas 100 frases con respuesta por día) y Fish Audio tiene un modelo de voz a US$ 0 para prueba y desarrollo, con uso justo. Para construir, Codex viene en todos los planes de ChatGPT, incluso en el gratuito, con menos uso; Claude Code viene en Claude Pro, de US$ 20 por mes. Valores leídos en los sitios oficiales el 25/12/2026.
 
 ## Qué incluye el kit
 
@@ -37,11 +39,11 @@ Este kit sirve para que crees tu primer asistente de voz sin escribir código. P
 
 | Pieza | Para qué sirve |
 |---|---|
-| Pantalla con cinco estados | en reposo, escuchando, pensando, hablando y error, sobre la imagen que tú quieras |
+| Pantalla con cinco estados | quieto, escuchando, pensando, hablando y error, sobre la imagen que quieras |
 | Conversación por voz o texto | con subtítulos en la pantalla y memoria de la conversación actual |
-| Demostración sin clave | verlo funcionar antes de crear una cuenta |
+| Demostración sin clave | verlo funcionando antes de crear una cuenta |
 | Resguardo de las claves | un campo en la pantalla que guarda solo en tu computadora |
-| Contador del día y candado de la voz paga | el límite y el cobro no te toman por sorpresa |
+| Contador del día y traba de la voz paga | el límite y el cobro no te toman por sorpresa |
 | Ventana propia, opcional | abre como una aplicación |
 
 **Y lo que viene junto:**
@@ -91,7 +93,7 @@ npm run janela
 | `FISH_MODELO` | modelo de la voz; el predeterminado es el gratis |
 | `FISH_PAGO=sim` | habilita cualquier otro modelo de voz. Sin esto, el kit lo bloquea, porque Fish Audio cobra como pago el nombre que no reconoce |
 
-**Seguridad:** el servidor atiende solo en `127.0.0.1`, rechaza pedidos de otro sitio y de otra dirección, guarda el `.env` con permiso solo para el dueño (Linux y Mac) y nunca devuelve las claves.
+**Seguridad:** el servidor atiende solo `127.0.0.1`, rechaza pedidos de otro sitio y de otra dirección, guarda el `.env` con permiso solo del dueño (Linux y Mac) y nunca devuelve las claves.
 
 ## El proceso, de principio a fin
 
@@ -107,8 +109,8 @@ npm run janela
 
 El 25/12/2026:
 
-- **Funciona con servicio simulado:** escuchar, pensar, hablar, límite alcanzado y clave rechazada se probaron en el navegador y en las pruebas automáticas, con una Groq y una Fish Audio de mentira corriendo en la propia computadora.
-- **Todavía sin probar:** la Groq y la Fish Audio de verdad, Windows y Mac.
+- **Funciona con servicio simulado:** escuchar, pensar, hablar, límite alcanzado y clave rechazada fueron probados en el navegador y en las pruebas automáticas, con una Groq y una Fish Audio de mentira corriendo en la propia computadora.
+- **Todavía no probado:** la Groq y la Fish Audio de verdad, Windows y Mac.
 - **Leído en los sitios oficiales:** [límites de Groq](https://console.groq.com/docs/rate-limits), [precios](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) y [uso de la voz en Fish Audio](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech), [planes de Claude](https://claude.com/pricing) y [Codex en los planes de ChatGPT](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan).
 
 ## Combina con

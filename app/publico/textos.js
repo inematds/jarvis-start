@@ -3,7 +3,7 @@ const TEXTOS = {
   pt: {
     demo: 'Demonstração: respostas prontas', falar: 'Falar com o assistente', escreva: 'Ou escreva aqui…', enviar: 'Enviar',
     esquecer: 'Esquecer a conversa', esqueci: 'Conversa apagada.', guardado: 'Guardado neste computador.', exemplo: 'Você está me ouvindo?',
-    uso: 'Conversas hoje: {n}. O plano grátis da Groq permite {max} por dia.',
+    uso: 'Falas hoje: {n}. O plano grátis da Groq permite umas {max} por dia.',
     parado: 'Clique no círculo para falar', ouvindo: 'Ouvindo. Clique de novo quando terminar', pensando: 'Pensando', falando: 'Falando',
     chaves: 'Chaves', chaves_onde: 'As chaves ficam só neste computador, no arquivo .env. Nunca cole uma chave em um chat.',
     chave_cerebro: 'Chave do cérebro e dos ouvidos (Groq)', chave_voz: 'Chave da voz (Fish Audio)', id_voz: 'ID da voz escolhida (Fish Audio)',
@@ -22,7 +22,7 @@ const TEXTOS = {
   en: {
     demo: 'Demo: ready-made answers', falar: 'Talk to the assistant', escreva: 'Or type here…', enviar: 'Send',
     esquecer: 'Forget this chat', esqueci: 'Chat cleared.', guardado: 'Saved on this computer.', exemplo: 'Can you hear me?',
-    uso: 'Chats today: {n}. The free Groq plan allows {max} a day.',
+    uso: 'Questions today: {n}. The free Groq plan allows about {max} a day.',
     parado: 'Click the circle to talk', ouvindo: 'Listening. Click again when you finish', pensando: 'Thinking', falando: 'Speaking',
     chaves: 'Keys', chaves_onde: 'Keys stay on this computer only, in the .env file. Never paste a key into a chat.',
     chave_cerebro: 'Key for the brain and ears (Groq)', chave_voz: 'Voice key (Fish Audio)', id_voz: 'ID of the voice you chose (Fish Audio)',
@@ -41,7 +41,7 @@ const TEXTOS = {
   es: {
     demo: 'Demostración: respuestas listas', falar: 'Hablar con el asistente', escreva: 'O escribe aquí…', enviar: 'Enviar',
     esquecer: 'Olvidar la conversación', esqueci: 'Conversación borrada.', guardado: 'Guardado en esta computadora.', exemplo: '¿Me escuchas?',
-    uso: 'Conversaciones hoy: {n}. El plan gratis de Groq permite {max} por día.',
+    uso: 'Preguntas hoy: {n}. El plan gratis de Groq permite unas {max} por día.',
     parado: 'Haz clic en el círculo para hablar', ouvindo: 'Escuchando. Haz clic otra vez al terminar', pensando: 'Pensando', falando: 'Hablando',
     chaves: 'Claves', chaves_onde: 'Las claves quedan solo en esta computadora, en el archivo .env. Nunca pegues una clave en un chat.',
     chave_cerebro: 'Clave del cerebro y los oídos (Groq)', chave_voz: 'Clave de la voz (Fish Audio)', id_voz: 'ID de la voz elegida (Fish Audio)',

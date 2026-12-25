@@ -56,7 +56,7 @@ Pronto quando: abre sem nenhuma chave e responde.
 Ligue a Groq. Ouvir: grave ao clicar, pare no segundo clique ou em 30 segundos e envie para a transcrição. Pensar: envie o jeito de falar, as últimas 8 mensagens e a pergunta. Resposta em até 3 frases. Trate limite atingido, chave recusada e falta de internet com um aviso claro para cada caso.
 ```
 
-Conta do limite: cada conversa por voz usa um pedido de transcrição e um de resposta, em modelos diferentes. Com 100 por dia em cada um, são cerca de 100 conversas.
+Conta do limite: cada fala usa um pedido de transcrição e um de resposta, em modelos diferentes. Com 100 por dia em cada um, são cerca de 100 falas com resposta.
 
 ## Etapa 4: a voz
 

@@ -6,7 +6,7 @@
 
 ## O que é
 
-Você quer um assistente seu, que escuta, pensa e responde em voz alta, com o nome e a cara que você escolher. Este kit gratuito escreve o pedido que você cola no Claude Code ou no Codex e traz uma base pronta, que já abre em modo de demonstração antes de você criar qualquer conta. Para construir, você precisa de um computador com microfone, do Node 20 ou mais novo e de uma dessas duas IAs. O primeiro assistente conversa; mexer no computador, ler e-mail e ligar para o celular ficam para depois, uma função por vez.
+Você quer um assistente seu, que escuta, pensa e responde em voz alta, com o nome e a cara que você escolher. Este kit gratuito escreve o pedido que você cola em uma IA que programa (o Codex, que vem no aplicativo de computador do ChatGPT, ou o Claude Code, que vem no do Claude) e traz uma base pronta, que já abre em modo de demonstração antes de você criar qualquer conta. Para construir, você precisa de um computador com microfone, do Node 20 ou mais novo e de uma dessas duas IAs. O primeiro assistente conversa; mexer no computador, ler e-mail e ligar para o celular ficam para depois, uma função por vez.
 
 ## 📖 Guia de uso
 
@@ -25,9 +25,11 @@ Depois do meu sim:
 Não acrescente controle do computador, e-mail, telefone nem arquivos agora. Quando o básico estiver firme, me mostre o EVOLUCOES.md para eu escolher uma função por vez.
 ```
 
+Ainda não tem uma dessas IAs? Baixe o [aplicativo de computador do ChatGPT](https://learn.chatgpt.com/docs/app) e escolha Codex na barra lateral, ou o [aplicativo do Claude](https://claude.com/download) e abra a aba Code. Crie uma pasta vazia, escolha essa pasta no aplicativo e cole o pedido.
+
 ## Quanto custa
 
-O kit, o montador e a demonstração são grátis. Para conversar de verdade, a Groq tem plano grátis (100 pedidos por dia e 10 por minuto em cada modelo que o kit usa) e a Fish Audio tem um modelo de voz a US$ 0 para teste e desenvolvimento, com uso justo. Para construir, o Codex vem em todos os planos do ChatGPT, até no gratuito, com menos uso; o Claude Code vem no Claude Pro, de US$ 20 por mês. Valores lidos nos sites oficiais em 25/12/2026.
+O kit, o montador e a demonstração são grátis. Para conversar de verdade, a Groq tem plano grátis (100 pedidos por dia e 10 por minuto em cada modelo que o kit usa, ou seja, umas 100 falas com resposta por dia) e a Fish Audio tem um modelo de voz a US$ 0 para teste e desenvolvimento, com uso justo. Para construir, o Codex vem em todos os planos do ChatGPT, até no gratuito, com menos uso; o Claude Code vem no Claude Pro, de US$ 20 por mês. Valores lidos nos sites oficiais em 25/12/2026.
 
 ## O que vem no kit
 
