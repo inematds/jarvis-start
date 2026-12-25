@@ -101,7 +101,7 @@ export function criarServidor(op = {}) {
       const ext = { 'audio/mp4': 'm4a', 'audio/ogg': 'ogg', 'audio/wav': 'wav' }[tipo] || 'webm';
       const f = new FormData();
       f.set('file', new Blob([audio], { type: tipo }), `fala.${ext}`);
-      f.set('model', 'whisper-large-v3-turbo');
+      f.set('model', e.JARVIS_OUVIDO || 'whisper-large-v3-turbo');
       f.set('language', config().idioma);
       const r = await chamar(`${groq}/audio/transcriptions`, { method: 'POST', headers: { Authorization: `Bearer ${e.GROQ_API_KEY}` }, body: f }, 'cerebro');
       const texto = ((await r.json()).text || '').trim();
@@ -117,7 +117,7 @@ export function criarServidor(op = {}) {
       const messages = [{ role: 'system', content: `Seu nome é ${c.nome}.\n${jeito}` }, ...historico, { role: 'user', content: texto }];
       const r = await chamar(`${groq}/chat/completions`, { method: 'POST',
         headers: { Authorization: `Bearer ${e.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: 'openai/gpt-oss-120b', messages, reasoning_effort: 'low', max_completion_tokens: 700 }) }, 'cerebro');
+        body: JSON.stringify({ model: e.JARVIS_CEREBRO || 'openai/gpt-oss-120b', messages, reasoning_effort: 'low', max_completion_tokens: 700 }) }, 'cerebro');
       const resposta = ((await r.json()).choices?.[0]?.message?.content || '').trim();
       if (!resposta) throw new Aviso('cerebro_erro', 502);
       historico = [...historico, { role: 'user', content: texto }, { role: 'assistant', content: resposta }].slice(-HISTORICO);
