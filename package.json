@@ -1,0 +1,14 @@
+{
+  "name": "jarvis-start",
+  "version": "1.0.0",
+  "description": "O seu primeiro Jarvis: rosto, voz e cérebro, sem escrever código. Kit aberto do INEMA.CLUB.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node app/servidor.mjs",
+    "test": "node --test",
+    "janela": "electron app/janela/principal.cjs"
+  }
+}

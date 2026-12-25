@@ -1,0 +1,8 @@
+{
+  "nome": "Jarvis",
+  "idioma": "pt",
+  "imagem": "interface.svg",
+  "centro": { "x": 0.5, "y": 0.44 },
+  "raio": 0.17,
+  "cor": "#5cc8ff"
+}

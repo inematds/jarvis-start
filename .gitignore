@@ -1,0 +1,8 @@
+node_modules/
+.env
+app/dados/
+app/publico/minha-interface.*
+logs/
+guia/assets/hero.png
+handoffs/
+longrun/

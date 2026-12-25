@@ -1,0 +1,31 @@
+:root{--cor:#5cc8ff}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;overflow:hidden;background:#04070b;color:#e8f6ff;font:16px/1.5 system-ui,sans-serif}
+#fundo,#anel{position:fixed;inset:0;width:100%;height:100%}
+#fundo{background:center/cover no-repeat}
+#nucleo{position:fixed;border:0;border-radius:50%;background:none;cursor:pointer;transform:translate(-50%,-50%)}
+#nucleo:focus-visible{outline:3px solid var(--cor)}
+header{position:fixed;top:22px;left:28px;display:flex;gap:14px;align-items:baseline}
+header strong{letter-spacing:.32em;text-transform:uppercase;font-size:20px}
+#modo{font-size:14px;color:#ffd166}
+main{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);width:min(860px,92vw);text-align:center}
+main p{margin:0 0 6px}
+#situacao{color:var(--cor);font-size:15px;letter-spacing:.08em}
+#voce{color:#a9c3d1;font-size:16px}
+#resposta{font-size:clamp(19px,2.3vw,28px);line-height:1.35;text-shadow:0 2px 12px #000;max-height:26vh;overflow:auto}
+[data-estado=erro] #situacao{color:#ff9a8b}
+#escrever{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);display:flex;gap:8px;width:min(560px,92vw)}
+input{flex:1;width:100%;padding:11px 14px;border-radius:10px;border:1px solid #2c4c5e;background:#07131dcc;color:#fff;font:inherit}
+button{font:inherit}
+#escrever button,footer button,dialog button{padding:10px 16px;border-radius:10px;border:1px solid #2c4c5e;background:#0d2230;color:#e8f6ff;cursor:pointer}
+footer{position:fixed;left:28px;right:28px;bottom:14px;display:flex;gap:10px;align-items:center;font-size:14px}
+footer button{padding:5px 12px}
+#uso{margin-left:auto;color:#a9c3d1}
+dialog{width:min(520px,94vw);border:1px solid #2c4c5e;border-radius:16px;background:#091722;color:#e8f6ff;padding:24px}
+dialog::backdrop{background:#000a}
+dialog h2{margin:0 0 6px}
+label{display:block;margin:14px 0}
+dialog div{display:flex;gap:10px;justify-content:flex-end}
+dialog button[type=submit]{background:#facc15;color:#0c0c10;border-color:#facc15;font-weight:700}
+#aviso{color:#ff9a8b;min-height:1.5em;margin:0 0 6px}
+@media(max-width:600px){#uso{display:none}main{bottom:128px}}
