@@ -100,7 +100,7 @@ npm run janela
 1. 🧠 **Tú** completas el [armador](https://inematds.github.io/jarvis-start/montador/?l=es) y copias los tres textos.
 2. 🧠 **Tú** generas el rostro en tu IA de imágenes y lo descargas.
 3. 🧠 **Tú** adjuntas el pedido y la imagen en Claude Code o en Codex y apruebas el plan.
-4. 🤖 **La IA** descarga la base, ajusta `app/jarvis.json` y `app/personalidade.md` y corre ⚙️ `npm test`.
+4. 🤖 **La IA** descarga la base, ajusta `app/jarvis.json` y `app/personalidade.es.md` y corre ⚙️ `npm test`.
 5. ⚙️ `npm start` abre la demostración.
 6. 🧠 **Tú** pones las claves en el botón Claves y conversas.
 7. 🧠 **Tú** eliges la próxima función en [EVOLUCOES.es.md](EVOLUCOES.es.md), una a la vez.
