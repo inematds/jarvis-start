@@ -26,7 +26,7 @@ jarvis-start/
   app/
     servidor.mjs         receives your speech, calls the services, keeps the keys
     jarvis.json          name, language, image, center, and color
-    personalidade.md     the way it talks
+    personalidade.en.md  the way it talks (one file per language)
     publico/             the screen: index.html, estilo.css, tela.js, textos.js, interface.svg
     janela/              its own window with Electron (optional)
   montador/              the page that writes the requests

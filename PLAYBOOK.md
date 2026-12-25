@@ -26,7 +26,7 @@ jarvis-start/
   app/
     servidor.mjs         recebe a fala, chama os serviços, guarda as chaves
     jarvis.json          nome, idioma, imagem, centro e cor
-    personalidade.md     o jeito de falar
+    personalidade.md     o jeito de falar (.en.md em inglês, .es.md em espanhol)
     publico/             a tela: index.html, estilo.css, tela.js, textos.js, interface.svg
     janela/              janela própria com Electron (opcional)
   montador/              a página que escreve os pedidos

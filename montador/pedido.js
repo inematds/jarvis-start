@@ -36,7 +36,7 @@ Meu computador: ${d.sistema}. ${abrir}
 ## Voz, ouvidos e cérebro
 - Ouvidos: Groq, modelo whisper-large-v3-turbo.
 - Cérebro: Groq, modelo openai/gpt-oss-120b.
-- Voz: Fish Audio, modelo s3-pro-free, com o ID da voz que eu escolher. Confira a grafia: nome errado é cobrado como o modelo de pago.
+- Voz: Fish Audio, modelo s3-pro-free, com o ID da voz que eu escolher. Confira a grafia: nome errado é cobrado como o modelo pago.
 - Sem chave de voz, use a voz do computador.
 - Antes de escrever código, confira na documentação oficial se esses modelos ainda existem.
 
