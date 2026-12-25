@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis Start: build your own Jarvis without coding</title>
+<meta name="description" content="You pick the name, the face, and the voice. The AI writes the code. The kit comes with the prompt ready to use and an assistant that opens right on your computer.">
+<meta property="og:title" content="Build your own Jarvis without coding">
+<meta property="og:description" content="You pick the face and the voice, the AI writes the code. Free at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/jarvis-start/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/jarvis-start/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/jarvis-start/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/jarvis-start/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+#jeitos .scan [data-at]{opacity:.18;transition:opacity .4s,transform .4s}#jeitos .scan [data-at].on{opacity:1}
+.js-rosto .moldura{position:relative;aspect-ratio:16/9;border-radius:12px;background:radial-gradient(circle at 50% 45%,#12344a,#050b11 70%);overflow:hidden}
+.js-rosto .nuc,.js-rosto .an{position:absolute;left:50%;top:45%;border-radius:50%;transform:translate(-50%,-50%)}
+.js-rosto .nuc{width:15%;aspect-ratio:1;background:#5cc8ff;box-shadow:0 0 30px #5cc8ff}
+.js-rosto .an{border:3px solid #5cc8ff;border-left-color:transparent;aspect-ratio:1}.js-rosto .a1{width:27%}.js-rosto .a2{width:36%;border-color:transparent #5cc8ff}
+.js-rosto b{position:absolute;left:0;right:0;bottom:7%;text-align:center;color:#fff}
+.js-rosto p{text-align:center;margin:14px 0 0}
+.js-voz p{font-size:1.15rem;margin:10px 0}.js-voz .ondas{display:flex;gap:6px;align-items:center;height:90px}
+.js-voz .ondas i{flex:1;border-radius:6px;background:#facc15;height:20%}.js-voz .ondas i:nth-child(3n+1){height:55%}.js-voz .ondas i:nth-child(3n+2){height:95%}.js-voz .ondas i:nth-child(4n){height:38%}
+.js-voz .sel{font-size:1rem;border-top:1px solid var(--line);padding-top:10px}
+.js-cer div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--line);border-left:5px solid #facc15;border-radius:10px;margin:0 0 12px}
+.js-cer div:nth-child(2){margin-left:7%}.js-cer div:nth-child(3){margin-left:14%}.js-cer p{text-align:right;margin:6px 0 0}
+.js-ped{font-family:ui-monospace,monospace;font-size:.95rem}.js-ped p{margin:0;padding:8px 0;border-bottom:1px dashed var(--line)}.js-ped .ok{font-weight:700}
+#importantes figure.largo img{width:100%;max-width:760px;height:auto;border-radius:16px}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎙️ Jarvis Start</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#jeitos">4 parts</a><a href="#evoluir">Next steps</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Jarvis Start</span> <span class="esp">Your first voice assistant, no coding needed</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">You pick the face.</span> <span class="l">The AI writes the code.</span> <span class="l">It answers out loud.</span></span>
+</h1>
+<p class="lead">You've seen someone talk to a Jarvis and figured it was a programmer thing. Not anymore. This kit writes the prompt you paste into Claude Code or Codex, and it comes with a ready-made assistant to use as your starting point. You choose its name, face, voice, and personality.</p>
+</div>
+<figure class="f2"><img alt="Jarvis Start banner: your first voice assistant" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copy the prompt and get started</a>
+<a class="btn ghost" href="https://inematds.github.io/jarvis-start/montador/?l=en/">Build my Jarvis</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free. The builder runs in your browser, with nothing to install.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The assistant opens in demo mode before you create any account.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Your keys stay only on your computer, never in the chat with the AI.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Laptop, microphone and a circle of blue light on a desk" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">What this kit is for</p>
+<p class="frase"><strong>You want an assistant of your own, one that listens, thinks, and answers out loud, with the name and look you choose.</strong> This free kit comes with three things:</p>
+<ul class="tres-j">
+<li>the builder: you fill out a form and it writes the three texts to paste into the AI;</li>
+<li>the ready-made base: an assistant that already opens, talks, and shows captions on the screen;</li>
+<li>the next features: what to add later, one at a time, and what to watch out for with each one.</li>
+</ul>
+<p class="mut">The first assistant talks. It doesn't control your computer, read your email, or browse the internet yet.</p>
+<h2 style="margin-top:44px">What an API key is</h2>
+<p class="sub">It's a long password that lets a program use a service on your behalf. Your assistant uses two: one for the brain and one for the voice. Anyone who has your key can use up your quota, so keep it as safe as your bank password.</p>
+<p class="analogia"><b>Like in everyday life:</b> building the assistant is like opening a store. The image is the storefront, the voice is the person who greets customers, the brain is the one who knows the answers, and the key is the key to the front door. You don't hand that key to the contractor.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Who it is for</p>
+<h2>It's for you if…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Open laptop on a home desk with a circle of blue light on the screen" class="quem-img" height="507" loading="lazy" src="../assets/quem-curioso.jpg" width="760"/>
+<h3>You are learning AI</h3>
+<p>You already chat with ChatGPT or Claude. Now you want to build your first thing, one that really works and that you're proud to show.</p>
+<p class="usa">Uses: the builder and the ready-made base</p></article>
+<article class="pub"><img alt="Bright office desk with a microphone, a notebook and a ring of light on the monitor" class="quem-img" height="507" loading="lazy" src="../assets/quem-trabalho.jpg" width="760"/>
+<h3>You want an assistant that feels like yours</h3>
+<p>A name, voice, way of talking, and screen you like, instead of an app that looks like everyone else's.</p>
+<p class="usa">Uses: the builder</p></article>
+<article class="pub"><img alt="Three loose keys next to a laptop" class="quem-img" height="507" loading="lazy" src="../assets/quem-tentou.jpg" width="760"/>
+<h3>You tried and got stuck on the keys</h3>
+<p>You watched tutorials, signed up on three sites, and stopped, not knowing where to paste each thing. Here the key goes in last, on the assistant's screen.</p>
+<p class="usa">Uses: the ready-made base</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="The kit's stages: face, voice, brain, prompt, build, and conversation" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">How it works</p>
+<h2>From idea to first conversation, in 4 steps</h2>
+<p class="sub">You decide and test. The AI builds.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>You fill out the form</h3></header>
+<div class="quem"><span class="tag">You</span><p>In the builder, you pick a name, a way of speaking, a screen color, and your type of computer.</p></div>
+<div class="quem"><span class="tag prog">The program</span><p>It writes three texts: the face prompt, the build prompt, and the opening message.</p></div>
+<p class="porque"><span>Why</span> A vague prompt gives you a generic assistant. The form asks the questions you would forget.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>You create the face</h3></header>
+<div class="quem"><span class="tag">You</span><p>You paste the first text into ChatGPT, or another AI that makes images, tweak it until you like it, and download it.</p></div>
+<p class="porque"><span>Why</span> With the image ready, the AI only has to bring it to life. It doesn't have to guess your taste.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>The AI builds</h3></header>
+<div class="quem"><span class="tag">You</span><p>You open Claude Code or Codex, attach the image and the prompt, paste the opening message, and say yes to the plan.</p></div>
+<div class="quem"><span class="tag ia">The AI</span><p>It starts from the ready-made base, adds your image and the style you chose, and runs the tests.</p></div>
+<p class="porque"><span>Why</span> Starting from something that already opens saves you hours of fixing the beginning. From scratch, set aside 30 to 60 minutes or more.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>You add the keys and talk</h3></header>
+<div class="quem"><span class="tag">You</span><p>On the assistant's screen, you click "Chaves", paste the brain key and the voice key, and click the circle to talk.</p></div>
+<p class="porque"><span>Why</span> The key goes straight to your computer. It never passes through the conversation with the AI.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">The 4 parts</p>
+<h2>Face, voice, brain, and the prompt that ties it all together</h2>
+<p class="sub">Every voice assistant has the first three. The fourth is what gets the AI to build it your way.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>The image comes to life</span><button data-btn="" type="button">Pause</button></div>
+<div class="js-rosto"><div class="moldura"><i class="nuc"></i><i class="an a1" data-at="2"></i><i class="an a2" data-at="3"></i><b data-at="5">Hi! Go ahead.</b></div><p><span data-at="1">image</span> + <span data-at="2">animation</span> + <span data-at="4">click</span> + <span data-at="5">caption</span></p></div></div>
+<div class="jl-txt">
+<p class="num">Part 1</p>
+<h3>The face</h3>
+<p class="bom">It's just one image. The animation goes on top of it.</p>
+<p>Look for ideas by searching “Jarvis interface” in an image search, or ask ChatGPT to make yours. The free version works fine. The less there is on the screen, the better. If the AI rejects the prompt because it names a movie, take out the movie's name and describe the scene. Our text is already written that way.</p>
+<p class="analogia">Tell the AI to use the image, not to redraw it. Without that note, it tends to rebuild the screen in code and lose the look you approved.</p>
+<ul class="chips"><li>one 16:9 image</li><li>few elements</li><li>no copying a movie</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>From text to sound</span><button data-btn="" type="button">Pause</button></div>
+<div class="js-voz"><p data-at="1">“Good morning, Ana.”</p><div class="ondas" data-at="2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="sel" data-at="3">voice chosen: <b>ID copied ✓</b></p><p class="sel" data-at="4">no voice key: <b>it uses the computer's voice</b></p></div></div>
+<div class="jl-txt">
+<p class="num">Part 2</p>
+<h3>The voice</h3>
+<p class="bom">You listen to the options and copy the number of the one you like.</p>
+<p>Fish Audio has a voice library. You search, listen, open the three dots, and copy the ID, which is that voice's number. Then you create the key in the API section. Without it, the assistant speaks with the voice that already comes with your computer.</p>
+<p class="analogia">Pick a library voice that is cleared for use, or use your own. Imitating an actor's voice can get you in trouble, especially if you post videos.</p>
+<ul class="chips"><li>voice ID</li><li>voice key</li><li>free model for testing</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>One question, from the inside</span><button data-btn="" type="button">Pause</button></div>
+<div class="js-cer"><div data-at="1"><b>1. Ears</b><span>sound becomes text</span></div><div data-at="2"><b>2. Brain</b><span>text becomes an answer</span></div><div data-at="3"><b>3. Voice</b><span>the answer becomes sound</span></div><p data-at="4">Conversations today: <b>1</b> of 100</p></div></div>
+<div class="jl-txt">
+<p class="num">Part 3</p>
+<h3>The brain and the ears</h3>
+<p class="bom">One key does both jobs: listening and thinking.</p>
+<p>Groq, with a Q at the end, is a service that answers fast and has a free plan. You create an account, go to API Keys, create a key, and copy it right away, because it won't be shown again. If you already pay for the OpenAI API, you can ask the AI to swap the brain.</p>
+<p class="analogia">Give the key an expiration date and delete the ones you no longer use. If one leaks, you turn off just that one.</p>
+<ul class="chips"><li>one key</li><li>10 requests per minute</li><li>100 per day on the free plan</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="6"><div class="ctl"><span>The prompt writes itself</span><button data-btn="" type="button">Pause</button></div>
+<div class="js-ped"><p data-at="1"># Build my assistant</p><p data-at="2">Name: Jarvis. Call me Ana.</p><p data-at="3">The attached image IS the interface.</p><p data-at="4">I won't paste any keys here.</p><p data-at="5">No controlling the computer yet.</p><p data-at="6" class="ok">Done when: I talk and it answers.</p></div></div>
+<div class="jl-txt">
+<p class="num">Part 4</p>
+<h3>The build prompt</h3>
+<p class="bom">It's the blueprint for the job. Written well, it saves you from redoing things.</p>
+<p>It says who the assistant is, how the screen works, where the keys go, what is left out, and when the job is done. You can ask for its own window, made with Electron (the program that turns a web page into an app), or for a browser tab.</p>
+<p class="analogia">Read it before you send it. If something isn't what you want, it's much easier to change one line now than to change the program later.</p>
+<ul class="chips"><li>personality</li><li>what is left for later</li><li>when it's done</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Face</th><th>Voice</th><th>Brain</th><th>Prompt</th></tr></thead>
+<tbody>
+<tr><th>Where you get it</th><td>ChatGPT or another image AI</td><td>Fish Audio</td><td>Groq</td><td>this kit's builder</td></tr>
+<tr><th>What you take with you</th><td>an image file</td><td>a key and the voice ID</td><td>a key</td><td>a text file</td></tr>
+<tr><th>Without it</th><td>it uses the screen that comes with the kit</td><td>it uses the computer's voice</td><td>it stays in demo mode</td><td>the AI guesses what you want</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="evoluir"><div class="wrap">
+<p class="kicker">After the first one</p>
+<h2>What you can add, one feature at a time</h2>
+<p class="sub">Maps on the screen, hand control, calls to your phone: these look great in videos, but they come later. <strong>None of these features comes ready in the kit.</strong> It includes the prompt for each one, for you to paste once the basics are solid.</p>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th>Feature</th><th>What it starts doing</th><th>What it needs from you</th><th>The safeguard</th></tr></thead>
+<tbody>
+<tr><th>Memory</th><td>remembers what you told it on other days</td><td>just your yes</td><td>you can see and delete what it saved</td></tr>
+<tr><th>Maps</th><td>“show me the map of Tokyo” opens a window on the screen</td><td>internet</td><td>none of your data is involved</td></tr>
+<tr><th>Hand control</th><td>moves and closes windows with gestures on camera</td><td>a camera and good lighting</td><td>the image never leaves your computer</td></tr>
+<tr><th>Opening programs</th><td>“open the browser” works</td><td>a list of allowed programs</td><td>never allow just any command</td></tr>
+<tr><th>Creating files</th><td>saves texts and documents</td><td>a folder just for it</td><td>never delete anything or leave the folder</td></tr>
+<tr><th>Gmail, calendar, and Notion</th><td>reads your appointments and sums up messages</td><td>connecting each account</td><td>start with read-only; sending needs your yes</td></tr>
+<tr><th>Social media numbers</th><td>counts followers and reach on your Instagram, for example</td><td>a connected professional account</td><td>read-only</td></tr>
+<tr><th>Calling your phone</th><td>lets you know about something important by phone</td><td>a phone service, which is paid</td><td>calls only your number, with a daily limit</td></tr>
+<tr><th>Improving itself</th><td>you ask for a feature and it prepares the change</td><td>Claude Code or Codex behind the scenes</td><td>installs only after you approve</td></tr>
+</tbody>
+</table>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> nobody hands the keys to the safe to someone who started yesterday. First it talks well. Then it reads. Only at the end does it act, and it always asks first.</p>
+<h3 style="margin-top:34px">Already past this stage? Other free paths from INEMA</h3>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th>You want</th><th>Project</th><th>You need</th></tr></thead>
+<tbody>
+<tr><td>everything on your computer, with no online service</td><td><a href="https://inematds.github.io/jarvis-local/guia/en/">jarvis-local</a></td><td>a powerful graphics card or a Mac with an Apple chip</td></tr>
+<tr><td>an assistant that clicks through programs for you</td><td><a href="https://inematds.github.io/hover/guia/en/">hover</a></td><td>to install the program and approve each action</td></tr>
+<tr><td>to use the brain of the subscription you already pay for</td><td><a href="https://inematds.github.io/jarvis-na-pratica/guia/en/">jarvis-na-pratica</a></td><td>a Linux computer or server</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Key questions</p>
+<h2>Two questions before you start</h2>
+<div class="questao">
+<h3 class="q-tit">1. Does the free plan last all day?</h3>
+<figure class="largo"><img alt="An hourglass with blue light almost run out" height="507" loading="lazy" src="../assets/questao-limite.jpg" width="760"/></figure>
+<p class="sub">It lasts about 100 conversations. That is the daily limit Groq publishes for the free plan on each model, with 10 prompts per minute. For learning and everyday use, that is usually more than enough. For leaving it on to answer everything, it is not.</p>
+<div class="duas">
+<div class="bloco"><h3>What wastes it</h3><p>An assistant that listens all the time or looks things up on its own uses up the limit without you noticing. That is why the base only calls the service when you click and speak.</p></div>
+<div class="bloco"><h3>When it runs out</h3><p>It tells you on screen, in Portuguese, and shows how many conversations you have used. Creating another key in the same account does not raise the limit: it applies to the whole account.</p></div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> it is like a phone plan with a set number of minutes. If you call only when you need to, it lasts the whole day. If you leave the line open, it is gone by morning.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit">2. Where do I keep the keys?</h3>
+<figure class="largo"><img alt="A metal key stored in an open steel box" height="507" loading="lazy" src="../assets/questao-chave.jpg" width="760"/></figure>
+<p class="sub">On the assistant's screen, which saves them in a file on your computer. Not in a notes app in the cloud, and not in a chat with the AI.</p>
+<div class="duas">
+<div class="bloco"><h3>What the kit already does</h3>
+<ul class="lista sim">
+<li><div><strong>Keeps them only on your computer</strong><span>in a file that does not go to GitHub.</span></div></li>
+<li><div><strong>Never shows them again</strong><span>not on screen, and not in the program's log.</span></div></li>
+<li><div><strong>Removes them from the prompt</strong><span>if you paste a key into the prompt builder by mistake, it strips out the most common formats and lets you know.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>What is up to you</h3>
+<ul class="lista">
+<li><div><strong>Set an expiration date</strong><span>a key with no end date keeps working even after you forget about it.</span></div></li>
+<li><div><strong>Set a spending cap</strong><span>Fish Audio lets you limit how much each key can spend.</span></div></li>
+<li><div><strong>Delete a leaked key</strong><span>did it show up in a screenshot or video? Delete it on the site and create a new one.</span></div></li>
+</ul></div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> you do not leave your house key taped to the door, or in the photo you send to the group chat.</p>
+</div>
+</div></section>
+
+<section id="custos"><div class="wrap">
+<p class="kicker">How much it costs</p>
+<h2>The kit is free. You can start without paying anything</h2>
+<p class="sub">The builder, the base, and the demo cost nothing. For real conversations, Groq has a free plan with a daily limit, and Fish Audio has a free voice model for testing and development. For building, Codex comes with every ChatGPT plan, even the free one, with less usage. Claude Code comes with the Pro plan, at US$20 a month. Prices and limits checked on the official sites on December 25, 2026.</p>
+<div class="tres-c">
+<div class="bloco"><h3>🧠 AI by subscription</h3><p class="mut">Claude Code or Codex builds the assistant. They use your quota, the usage limit that already comes with your plan. Lovable can also create apps, but this kit was written for the first two.</p></div>
+<div class="bloco"><h3>⚙️ Program on your computer</h3><p class="mut">Builder, screen, animation, captions, key storage, and your computer's voice. They cost nothing.</p></div>
+<div class="bloco"><h3>🔌 Service API</h3><p class="mut">Groq to listen and think, Fish Audio to speak. Free up to the limit. The kit blocks the paid voice until you turn it on.</p></div>
+</div>
+<table class="tabela">
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td>Writing the prompts</td><td>⚙️ Builder</td><td>nothing</td><td>no model used</td></tr>
+<tr><td>Creating the face</td><td>🧠 Your image AI</td><td>your plan's usage, even the free one</td><td>in your own AI</td></tr>
+<tr><td>Building and testing</td><td>🧠 Claude Code or Codex</td><td>your plan's quota</td><td>in your own AI</td></tr>
+<tr><td>Listening to you</td><td>🔌 Groq</td><td>free daily limit</td><td><code>JARVIS_OUVIDO</code></td></tr>
+<tr><td>Thinking of the answer</td><td>🔌 Groq</td><td>free daily limit</td><td><code>JARVIS_CEREBRO</code></td></tr>
+<tr><td>Speaking</td><td>🔌 Fish Audio</td><td>nothing on the free model</td><td><code>FISH_MODELO</code></td></tr>
+<tr><td>Speaking without a key</td><td>⚙️ Your computer</td><td>nothing</td><td>no model used</td></tr>
+</table>
+<p class="sub">The three variables are in the <code>.env</code> file, in the assistant's folder. Be careful with the voice: if the model name has a typo, Fish Audio still responds and charges you for the paid model. Credits from its app don't cover usage through a key.</p>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you install</p>
+<h2>What you need, and what the kit doesn't promise</h2>
+<div class="duas">
+<div class="bloco">
+<h3>You need</h3>
+<ul class="lista sim">
+<li><div><strong>A computer with a microphone</strong><span>Windows, Mac, or Linux. We tested it on Linux. We haven't tested the other two yet.</span></div></li>
+<li><div><strong>Claude Code or Codex</strong><span>These are AIs that create files and run programs on your computer. They ask your permission first.</span></div></li>
+<li><div><strong>Node, version 20 or newer</strong><span>This is the engine that runs the assistant. Your AI installs it once you say yes.</span></div></li>
+<li><div><strong>Groq and Fish Audio accounts</strong><span>You only need them for real conversations. The demo opens without either one.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>The kit doesn't promise</h3>
+<ul class="lista">
+<li><div><strong>That we've tested it with the real services</strong><span>Listening, thinking, and speaking were tested with simulated responses. We haven't tested the real Groq and Fish Audio yet.</span></div></li>
+<li><div><strong>The assistant from the movies</strong><span>The first version talks with you and remembers the current conversation. You add the rest later.</span></div></li>
+<li><div><strong>Total privacy</strong><span>With the keys in place, your voice and the text go through Groq and Fish Audio. For confidential topics, use jarvis-local.</span></div></li>
+<li><div><strong>Limits that last forever</strong><span>Free plans change. Check the website before you count on one.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<p class="kicker">What's in the kit</p>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you build your first voice assistant without writing code. You get everything in the list below. It's free, and it all comes in a single folder.</p>
+<div class="duas">
+<div class="bloco">
+<h3>An assistant that's ready to open</h3>
+<ul class="lista sim">
+<li><div><strong>A screen with five states</strong><span>idle, listening, thinking, speaking, and error, on top of any image you choose.</span></div></li>
+<li><div><strong>Chat by voice or text</strong><span>with captions on screen and memory of the current conversation.</span></div></li>
+<li><div><strong>A demo that needs no key</strong><span>so you can see it working before you create an account.</span></div></li>
+<li><div><strong>Key storage</strong><span>a field on the screen that saves only to your computer.</span></div></li>
+<li><div><strong>Daily counter and paid voice lock</strong><span>so limits and charges don't catch you by surprise.</span></div></li>
+<li><div><strong>Its own window, optional</strong><span>it opens as an app instead of a browser tab.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>And what comes with it</h3>
+<ul class="lista sim">
+<li><div><strong><a href="https://inematds.github.io/jarvis-start/montador/?l=en/">Prompt builder</a></strong><span>writes the three texts in Portuguese, English, or Spanish.</span></div></li>
+<li><div><strong>Speaking style sheet</strong><span>a simple text you edit to change the personality.</span></div></li>
+<li><div><strong>Prompts for the next features</strong><span>nine of them, each with the care it needs.</span></div></li>
+<li><div><strong>Playbook</strong><span>the step-by-step guide to building everything from scratch.</span></div></li>
+<li><div><strong>12 tests</strong><span>they check the chat, the limit, the keys, and the three languages.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">In practice</p>
+<h2>To get started, paste this prompt into your AI</h2>
+<ol class="tres">
+<li><p>Open Claude Code or Codex in a new folder.</p></li>
+<li><p>Paste the prompt. The AI reads the kit, explains it, and waits for your yes.</p></li>
+<li><p>Watch the demo open. Only then create the accounts and enter the keys on the assistant's screen.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>This text is for the AI. You don't need to understand it, just copy it.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+</div>
+<pre id="pedidoTxt">Read the repository https://github.com/inematds/jarvis-start (the README and the app folder). Explain to me in plain language what the assistant does, what it doesn't do yet, and what I need to install. Don't install anything before I say yes.
+After I say yes:
+1. Download the kit into this folder, run the tests, and open the assistant in demo mode.
+2. Ask me for the assistant's name, what it should call me, and how it should talk. Update app/jarvis.json and app/personalidade.md.
+3. If I have an image for the face, use the image as the background and line up the center of the animation. Don't redraw the image in code.
+4. Walk me through creating the Groq key and the Fish Audio key, with an expiration date and a spending limit when the site allows it. I enter the keys on the assistant's screen, using the "Chaves" button. Never ask me to paste a key into this conversation.
+5. Run a test with me: I speak, and it answers out loud.
+Don't add computer control, email, phone, or files for now. Once the basics are solid, show me EVOLUCOES.md so I can pick one feature at a time.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Want to build your first one?</h3><p class="mut">Use the <a href="https://inematds.github.io/jarvis-start/montador/?l=en/">builder</a> in your browser. It doesn't install anything.</p></div>
+<div class="bloco"><h3>Where do I download it?</h3><p class="mut">There's no installer: your AI downloads it and opens it. The repository is <a href="https://github.com/inematds/jarvis-start" target="_blank" rel="noopener">github.com/inematds/jarvis-start</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/inematds/jarvis-start/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build from scratch, see the <a href="https://github.com/inematds/jarvis-start/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Watch the project on video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<h2>Checked against the tests and the official sites</h2>
+<div class="numeros">
+<div class="numero"><b>12 of 12</b><span>automated tests passing on December 25, 2026, with Groq and Fish Audio simulated on the computer itself.</span></div>
+<div class="numero"><b>100 per day</b><span>requests on Groq's free plan for each model the kit uses, with 10 per minute.</span></div>
+<div class="numero"><b>US$0</b><span>is the price of the voice model the kit uses on Fish Audio, for testing and development, with a fair use limit.</span></div>
+<div class="numero"><b>1 letter</b><span>wrong in that model's name and you get charged for the paid model instead, according to Fish Audio itself. The kit blocks it.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Sources, read on December 25, 2026: <a href="https://console.groq.com/docs/rate-limits">Groq limits</a>, <a href="https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits">pricing</a> and <a href="https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech">voice usage on Fish Audio</a>, <a href="https://claude.com/pricing">Claude plans</a> and <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">Codex on ChatGPT plans</a>.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Questions before you start</h2>
+<div class="faq">
+<details><summary>Do I need to know how to code?</summary><p>No. You describe, the AI writes and tests. Your job is to decide, read the plan before you say yes, and say what didn't turn out well.</p></details>
+<details><summary>Does it work without internet?</summary><p>The demo does. The real conversation uses Groq over the internet. To keep everything on your computer, see jarvis-local.</p></details>
+<details><summary>Is it listening to me all the time?</summary><p>No. The microphone turns on when you click the circle. It turns off when you click again, or after 30 seconds.</p></details>
+<details><summary>Can I use a different name?</summary><p>Yes, and it's a good idea. The name goes on the profile sheet. This kit is educational and has no connection to the character's owners.</p></details>
+<details><summary>Can I use a different brain?</summary><p>Yes. Within Groq, just change the model name. For another service, ask your AI and check the price first.</p></details>
+<details><summary>Can I use another voice service, such as ElevenLabs?</summary><p>Yes. ElevenLabs also has a voice library and API keys. The kit comes connected to Fish Audio; to switch, ask your AI and check on the site what is free and what is paid.</p></details>
+<details><summary>I got an error during the build. Now what?</summary><p>Copy the error message to the AI and say what you expected to see. Ask it to fix only that and run the tests again.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>What will you name your assistant?</h2>
+<p>The guide, the builder, and the kit are free at <a href="https://inema.club">inema.club</a>, right on the web.</p>
+<div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Jarvis Start · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/jarvis-start" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay"};
+(function(){
+  var K='jarvis-start-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
