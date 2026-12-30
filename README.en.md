@@ -12,6 +12,8 @@ You want an assistant of your own, one that listens, thinks, and answers out lou
 
 Full guide: **https://inematds.github.io/jarvis-start/guia/en/** · Builder in your browser: **https://inematds.github.io/jarvis-start/montador/?l=en** · Build from scratch: **[PLAYBOOK.en.md](PLAYBOOK.en.md)**
 
+🎬 Video (in Portuguese): https://www.youtube.com/watch?v=pUmtCUBERkI
+
 ## Ask your AI to do it with you
 
 ```

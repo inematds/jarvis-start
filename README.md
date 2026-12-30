@@ -12,6 +12,8 @@ Você quer um assistente seu, que escuta, pensa e responde em voz alta, com o no
 
 Guia completo: **https://inematds.github.io/jarvis-start/guia/** · Montador no navegador: **https://inematds.github.io/jarvis-start/montador/** · Construir do zero: **[PLAYBOOK.md](PLAYBOOK.md)**
 
+🎬 Vídeo: https://www.youtube.com/watch?v=pUmtCUBERkI
+
 ## Peça para a sua IA fazer com você
 
 ```
